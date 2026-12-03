@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+kumpul/*.zip
+tools/node_modules/
+tools/toc_items.json
+
+# Catatan pribadi (tetap ada di laptop, tidak diunggah ke GitHub)
+CLAUDE.md
+LANGKAH_SELANJUTNYA.md
+konsultasi/
