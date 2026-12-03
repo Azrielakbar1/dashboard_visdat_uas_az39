@@ -1,10 +1,31 @@
 [theme]
 base = "light"
+
+# Palet terkunci project (sama dengan poster dan PPT)
 primaryColor = "#1F6AA5"
-backgroundColor = "#F5F8FC"
-secondaryBackgroundColor = "#FFFFFF"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F5F8"
 textColor = "#1F2A37"
-font = "sans serif"
+borderColor = "#E3E7ED"
+showWidgetBorder = true
+orangeColor = "#E8742C"
+blueColor = "#1F6AA5"
+grayColor = "#6B7785"
+linkColor = "#1F6AA5"
+baseRadius = "10px"
+chartCategoricalColors = ["#1F6AA5", "#1BA39C", "#7A5AC8", "#E8742C", "#B8C2CC"]
+
+# Tipografi: dua typeface dengan peran jelas
+# - Bricolage Grotesque: judul dan angka besar (berkarakter)
+# - Geist: teks isi, label, tabel (netral)
+# Skala tipe (base 14px, rasio sekitar 1,25): 12 / 14 / 18 / 22 / 28 px
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+headingFont = "Bricolage Grotesque:https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap"
+baseFontSize = 14
+headingFontSizes = ["28px", "22px", "18px", "15px", "14px", "14px"]
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+metricValueFontSize = "28px"
+metricValueFontWeight = 700
 
 [client]
 toolbarMode = "viewer"

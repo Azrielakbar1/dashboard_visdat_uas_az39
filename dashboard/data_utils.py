@@ -151,6 +151,26 @@ def distribusi_jumlah(df) -> pd.DataFrame:
     return g
 
 
+def kpi_harian(df) -> pd.DataFrame:
+    """Nilai KPI per hari untuk sparkline di KPI card."""
+    g = df.groupby("tanggal_pesanan").agg(
+        transaksi=("id_pesanan", "size"), galon=("jumlah_galon_dipesan", "sum"),
+        belum=("galon_belum_kembali", "sum"), dipinjam=("galon_dipakai", "sum"),
+    )
+    g["rata"] = g["galon"] / g["transaksi"]
+    g["pct_belum"] = g["belum"] / g["galon"] * 100
+    return g
+
+
+def bagi_dua_periode(df):
+    """Membagi data terfilter menjadi paruh awal dan paruh akhir (berdasarkan jumlah hari) untuk delta KPI."""
+    hari = sorted(df["tanggal_pesanan"].unique())
+    if len(hari) < 2:
+        return None, None
+    batas = hari[len(hari) // 2]
+    return df[df["tanggal_pesanan"] < batas], df[df["tanggal_pesanan"] >= batas]
+
+
 def fmt_ribu(x) -> str:
     return f"{int(round(x)):,}".replace(",", ".")
 
