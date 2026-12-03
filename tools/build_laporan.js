@@ -23,7 +23,8 @@ const LINE = 360; // 1,5 spasi
 function runs(text, base = {}) {
   // **tebal** dan _miring_ sederhana
   const out = [];
-  const re = /(\*\*[^*]+\*\*|_[^_]+_)/g;
+  // _miring_ hanya jika garis bawah tidak menempel ke huruf/angka (agar URL dan nama kolom seperti galon_dipakai aman)
+  const re = /(\*\*[^*]+\*\*|(?<![A-Za-z0-9])_[^_]+_(?![A-Za-z0-9]))/g;
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(new TextRun({ text: text.slice(last, m.index), ...base }));
@@ -326,7 +327,7 @@ isi.push(P("Keterbatasan analisis ini adalah periode data yang hanya 43 hari, se
 
 // 14. Tautan
 isi.push(h1("14. Tautan Project"));
-isi.push(P("Repository GitHub: [isi tautan GitHub]", { noIndent: true }));
+isi.push(P("Repository GitHub: https://github.com/Azrielakbar1/dashboard_visdat_uas_az39", { noIndent: true }));
 isi.push(P("Postingan LinkedIn: [isi tautan LinkedIn]", { noIndent: true }));
 
 // Daftar pustaka
