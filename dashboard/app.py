@@ -145,9 +145,13 @@ insight = [
      f"Pada transaksi tukar biasa, galon belum kembali bergantung pada karyawan yang melayani (gap {R(i5['gap_pp'])} poin).",
      "Hitung galon kosong tiap ganti shift atau tutup depo."),
 ]
-for col, (no, big, txt, act) in zip(st.columns(5), insight):
+DETAIL = du.load_detail_insight()
+for n, (col, (no, big, txt, act)) in enumerate(zip(st.columns(5), insight), start=1):
     col.markdown(f'<div class="ins"><div class="no">{no}</div><div class="big">{big}</div>'
                  f'<div class="txt">{txt}</div><div class="act">➜ {act}</div></div>', unsafe_allow_html=True)
+    with col.expander("Detail: what, why, so what, now what"):
+        for unsur, isi in DETAIL.get(n, {}).items():
+            st.markdown(f"**{unsur}.** {isi}")
 
 st.markdown("")
 

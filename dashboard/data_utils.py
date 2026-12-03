@@ -9,6 +9,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "dataset_processed.csv"
 METRICS = ROOT / "output" / "metrics.json"
+REGISTER = ROOT / "INSIGHT_REGISTER.md"
 
 NAMA_HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 JENIS = ["AZ", "VIT", "CLEO"]
@@ -37,6 +38,18 @@ def load_data() -> pd.DataFrame:
 
 def load_metrics() -> dict:
     return json.loads(METRICS.read_text(encoding="utf-8"))
+
+
+def load_detail_insight() -> dict:
+    """WHAT, WHY, SO WHAT, NOW WHAT tiap insight, dibaca dari INSIGHT_REGISTER.md (sumber yang sama dengan laporan)."""
+    import re
+    teks = REGISTER.read_text(encoding="utf-8")
+    hasil = {}
+    for blok in re.split(r"^### Insight ", teks, flags=re.M)[1:]:
+        no = int(blok.split(".", 1)[0])
+        hasil[no] = {k: m.group(1).strip() for k in ["WHAT", "WHY", "SO WHAT", "NOW WHAT"]
+                     if (m := re.search(rf"^- {k}: (.+)$", blok, flags=re.M))}
+    return hasil
 
 
 def filter_data(df, tgl_awal, tgl_akhir, jenis, karyawan, transaksi, status):

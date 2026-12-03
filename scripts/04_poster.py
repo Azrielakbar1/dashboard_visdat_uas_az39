@@ -138,83 +138,83 @@ body {{ font-family: 'Inter', 'Segoe UI', sans-serif; color: {W['teks']}; backgr
 .poster {{ width: 1123px; height: 1587px; display: flex; flex-direction: column; overflow: hidden; }}
 h1, h2, h3, .num, .big {{ font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif; }}
 .sec {{ padding: 0 52px; }}
-.lbl-sec {{ font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: {W['bocor']}; }}
+.lbl-sec {{ font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: {W['bocor']}; }}
 
 /* ---------- 1. hook ---------- */
-.hero {{ background: {W['navy']}; color: white; padding: 30px 52px 44px; position: relative; }}
+.hero {{ background: {W['navy']}; color: white; padding: 24px 52px 36px; position: relative; }}
 .hero::after {{ content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 30px;
   background: {W['latar']}; clip-path: path('M0 30 C 180 0, 380 0, 560 16 S 940 36, 1123 6 L1123 30 Z'); }}
 .kicker {{ font-size: 16px; color: #9CC9EC; font-weight: 600; }}
 .hero-grid {{ display: grid; grid-template-columns: 1fr 410px; gap: 34px; align-items: end; margin-top: 6px; }}
-.hero h1 {{ font-size: 124px; line-height: 0.9; font-weight: 700; letter-spacing: -3px; }}
+.hero h1 {{ font-size: 120px; line-height: 0.9; font-weight: 700; letter-spacing: -3px; }}
 .hero h1 .o {{ color: {W['bocor']}; }}
 .hero h1 .s {{ font-size: 64px; letter-spacing: -1px; }}
-.hero .h1b {{ font-family: 'Poppins', 'Segoe UI', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 700; margin-top: 12px; }}
+.hero .h1b {{ font-family: 'Poppins', 'Segoe UI', sans-serif; font-size: 42px; line-height: 1.05; font-weight: 700; margin-top: 12px; max-width: 520px; }}
 .hero .lead {{ font-size: 19px; line-height: 1.5; color: #D6E7F5; }}
 .hero .lead b {{ color: white; }}
 
 /* ---------- 2. masalah + KPI ---------- */
-.problem {{ display: grid; grid-template-columns: 330px 1fr; gap: 30px; align-items: center; margin-top: 10px; }}
+.problem {{ display: grid; grid-template-columns: 380px 1fr; gap: 26px; align-items: center; margin-top: 6px; }}
 .problem h2 {{ font-size: 24px; color: {W['navy']}; margin: 2px 0 4px; }}
-.problem p {{ font-size: 15px; line-height: 1.45; }}
+.problem p {{ font-size: 16px; line-height: 1.45; }}
 .kpis {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }}
 .kpi {{ background: white; border: 1px solid {W['grid']}; border-top: 4px solid {W['AZ']}; border-radius: 10px; padding: 8px 12px 9px; }}
 .kpi .num {{ font-size: 31px; font-weight: 700; color: {W['navy']}; line-height: 1.1; }}
 .kpi.alert {{ border-top-color: {W['bocor']}; }}
 .kpi.alert .num {{ color: {W['bocor']}; }}
-.kpi .lbl {{ font-size: 12.5px; color: {W['teks2']}; line-height: 1.3; margin-top: 2px; }}
+.kpi .lbl {{ font-size: 15px; color: {W['teks2']}; line-height: 1.3; margin-top: 2px; }}
 
 /* ---------- 3. visual utama ---------- */
-.main {{ margin-top: 16px; display: grid; grid-template-columns: 1fr 360px; gap: 26px; align-items: stretch; }}
-.main-vis {{ background: white; border: 1px solid {W['grid']}; border-radius: 16px; padding: 16px 22px 16px; }}
-.main-vis h2 {{ font-size: 23px; color: {W['navy']}; line-height: 1.2; margin: 2px 0 12px; }}
-.units {{ display: grid; grid-template-columns: repeat(25, 1fr); gap: 6px 7px; }}
+.main {{ margin-top: 12px; display: grid; grid-template-columns: 1fr 400px; gap: 26px; align-items: stretch; }}
+.main-vis {{ background: white; border: 1px solid {W['grid']}; border-radius: 16px; padding: 14px 22px 12px; }}
+.main-vis h2 {{ font-size: 23px; color: {W['navy']}; line-height: 1.2; margin: 2px 0 10px; }}
+.units {{ display: grid; grid-template-columns: repeat(25, 1fr); gap: 7px 7px; }}
 .g {{ width: 100%; height: auto; display: block; }}
 .g-kembali {{ fill: {KEMBALI_MUDA}; }}
 .g-pinjam {{ fill: {W['bocor']}; }}
 .g-tukar {{ fill: {TUKAR_MUDA}; }}
-.leg {{ display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin-top: 12px; }}
+.leg {{ display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 16px; margin-top: 12px; }}
 .leg span::before {{ content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px;
                      margin-right: 6px; vertical-align: -1px; background: var(--c); }}
-.leg .note {{ color: {W['teks2']}; flex-basis: 100%; font-size: 13px; }}
+.leg .note {{ color: {W['teks2']}; flex-basis: 100%; font-size: 15px; }}
 .leg .note::before {{ display: none; }}
-.main-side {{ background: white; border: 1px solid {W['grid']}; border-left: 6px solid {W['bocor']}; border-radius: 16px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }}
+.main-side {{ background: white; border: 1px solid {W['grid']}; border-left: 6px solid {W['bocor']}; border-radius: 16px; padding: 12px 18px; display: flex; flex-direction: column; gap: 7px; }}
 .main-side h3 {{ font-size: 22px; color: {W['navy']}; line-height: 1.15; }}
-.part {{ display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: start; }}
-.part .big {{ font-size: 40px; font-weight: 700; line-height: 1; }}
-.part .t {{ font-size: 13.5px; line-height: 1.4; }}
+.part {{ display: grid; grid-template-columns: 78px 1fr; gap: 10px; align-items: start; }}
+.part .big {{ font-size: 36px; font-weight: 700; line-height: 1; }}
+.part .t {{ font-size: 16px; line-height: 1.4; }}
 .part .t b {{ color: {W['navy']}; }}
-.side-act {{ font-size: 13.5px; color: {W['navy']}; font-weight: 700; margin-top: auto; border-top: 1px dashed {W['grid']}; padding-top: 8px; }}
+.side-act {{ font-size: 16px; color: {W['navy']}; font-weight: 700; margin-top: auto; border-top: 1px dashed {W['grid']}; padding-top: 8px; }}
 .side-act::before, .card .act::before {{ content: "Aksi: "; color: {W['bocor']}; }}
 
 /* ---------- 4. key insights (2 x 2) ---------- */
 .ins-title {{ display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 8px; }}
 .ins-title h2 {{ font-size: 25px; color: {W['navy']}; }}
-.ins-title span {{ font-size: 13px; color: {W['teks2']}; }}
-.ins-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
-.card {{ background: white; border-radius: 14px; border: 1px solid {W['grid']}; padding: 12px 16px 12px; }}
+.ins-title span {{ font-size: 15px; color: {W['teks2']}; }}
+.ins-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }}
+.card {{ background: white; border-radius: 14px; border: 1px solid {W['grid']}; padding: 10px 16px 10px; }}
 .card .head {{ display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid {W['grid']}; padding-bottom: 6px; }}
-.card .tag {{ font-size: 12.5px; font-weight: 700; color: {W['bocor']}; white-space: nowrap; }}
+.card .tag {{ font-size: 15px; font-weight: 700; color: {W['bocor']}; white-space: nowrap; }}
 .card .num {{ font-size: 30px; font-weight: 700; color: {W['navy']}; line-height: 1.05; }}
-.card .num small {{ font-size: 15px; color: {W['teks2']}; font-weight: 600; }}
-.card .body {{ display: grid; grid-template-columns: 1fr 230px; gap: 12px; align-items: center; margin-top: 8px; }}
-.card p {{ font-size: 13.5px; line-height: 1.4; }}
-.card .act {{ font-size: 13px; color: {W['navy']}; margin-top: 6px; font-weight: 700; }}
+.card .num small {{ font-size: 17px; color: {W['teks2']}; font-weight: 600; }}
+.card .body {{ display: grid; grid-template-columns: 1fr 200px; gap: 12px; align-items: center; margin-top: 8px; }}
+.card p {{ font-size: 16px; line-height: 1.32; }}
+.card .act {{ font-size: 16px; color: {W['navy']}; margin-top: 6px; font-weight: 700; }}
 .card .chart svg {{ width: 100%; height: auto; display: block; }}
 
 /* ---------- 5. impact & recommendation ---------- */
 .rec {{ margin: 14px 52px 0; background: white; border-radius: 16px; border: 2px solid {W['navy']}; padding: 12px 20px 14px; }}
 .rec-head {{ display: flex; gap: 22px; align-items: baseline; }}
 .rec h2 {{ font-size: 24px; color: {W['navy']}; white-space: nowrap; }}
-.rec .impact {{ font-size: 15px; }}
+.rec .impact {{ font-size: 16px; }}
 .rec .impact b {{ color: {W['bocor']}; font-family: 'Poppins', 'Segoe UI', sans-serif; font-size: 21px; }}
-.rec-grid {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 10px; }}
-.rec-item h3 {{ font-size: 15px; color: {W['navy']}; line-height: 1.25; margin-bottom: 4px; }}
-.rec-item p {{ font-size: 13px; line-height: 1.4; }}
+.rec-grid {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 6px; }}
+.rec-item h3 {{ font-size: 17px; color: {W['navy']}; line-height: 1.25; margin-bottom: 4px; }}
+.rec-item p {{ font-size: 16px; line-height: 1.3; }}
 .rec-item .ico {{ font-size: 17px; margin-right: 4px; }}
 
 footer {{ margin-top: auto; padding: 12px 52px 16px; background: {W['navy']}; color: #D6E7F5;
-          font-size: 14px; display: flex; justify-content: space-between; align-items: center; }}
+          font-size: 15px; display: flex; justify-content: space-between; align-items: center; }}
 footer b {{ color: white; font-size: 16px; }}
 </style></head>
 <body>
@@ -259,7 +259,7 @@ footer b {{ color: white; font-size: 16px; }}
 <section class="sec main">
   <div class="main-vis">
     <div class="lbl-sec">Visual utama</div>
-    <h2>Dari setiap 100 galon yang keluar, {unit['pinjam'] + unit['tukar']} tidak kembali</h2>
+    <h2>Dari 100 galon yang keluar, {unit['pinjam'] + unit['tukar']} tidak kembali</h2>
     <div class="units">{ikon}</div>
     <div class="leg">
       <span style="--c:{W['bocor']}">Belum kembali, galon pinjaman ({unit['pinjam']})</span>
@@ -330,12 +330,12 @@ footer b {{ color: white; font-size: 16px; }}
 <!-- 5. IMPACT & RECOMMENDATION -->
 <section class="rec">
   <div class="rec-head"><h2>Impact &amp; Recommendation</h2>
-  <div class="impact">Lima langkah sederhana tanpa aplikasi baru untuk memulangkan <b>{F(k['galon_belum_kembali'])}</b> galon depo.</div></div>
+  <div class="impact">Lima langkah sederhana untuk memulangkan <b>{F(k['galon_belum_kembali'])}</b> galon depo.</div></div>
   <div class="rec-grid">
     <div class="rec-item"><h3><span class="ico">📒</span>Buku saldo pinjaman</h3><p>Catat pinjaman dan tenggat kembali; pinjam lagi hanya jika yang lama kembali.</p></div>
     <div class="rec-item"><h3><span class="ico">📅</span>Catat Sabtu, tagih Senin</h3><p>Fokus pada hari dengan kebocoran {R(i3['pct_sabtu'])}%.</p></div>
     <div class="rec-item"><h3><span class="ico">🤝</span>Rekonsiliasi pelanggan inti</h3><p>10 pelanggan, {i4['blm_top10']} galon. Kaitkan dengan program loyalitas.</p></div>
-    <div class="rec-item"><h3><span class="ico">✅</span>Hitung galon kosong tiap ganti shift</h3><p>Sekitar {i5['potensi_galon']} galon lagi bisa kembali jika semua setara K01.</p></div>
+    <div class="rec-item"><h3><span class="ico">✅</span>Hitung galon kosong per shift</h3><p>Sekitar {i5['potensi_galon']} galon lagi bisa kembali jika semua setara K01.</p></div>
     <div class="rec-item"><h3><span class="ico">📈</span>Pantau omzet AZ, VIT, CLEO</h3><p>VIT+CLEO hanya {R(i2['pct_galon_premium'])}% galon tetapi {R(i2['pct_omzet_premium'])}% omzet.</p></div>
   </div>
 </section>

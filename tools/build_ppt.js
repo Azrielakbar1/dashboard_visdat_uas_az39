@@ -201,16 +201,23 @@ s.addNotes("Pie chart dan treemap dari rencana UTS diganti bar chart karena perb
 // ================= 7. Dashboard Final =================
 s = pres.addSlide({ masterName: "ISI", sectionTitle: "Visualisasi" });
 s.addText("Dashboard Final", { placeholder: "title" });
-const ssSlide = path.join(ROOT, "screenshots/dashboard_slide.png");
-const ss = fs.existsSync(ssSlide) ? ssSlide : path.join(ROOT, "screenshots/dashboard_full.png");
-if (fs.existsSync(ss)) {
-  s.addImage({ path: ss, x: 0.6, y: 1.4, w: 8.6, h: 5.3, sizing: { type: "contain", w: 8.6, h: 5.3 }, objectName: "screenshot_dashboard" });
+const ssFull = path.join(ROOT, "screenshots/dashboard_full.png");
+const ssTop = path.join(ROOT, "screenshots/dashboard_slide.png");
+if (fs.existsSync(ssFull)) {
+  // kiri: dashboard satu halaman penuh; tengah: bagian atas diperbesar agar terbaca
+  kartu(s, 0.6, 1.4, 2.95, 5.3, { name: "dashboard_penuh_bingkai" });
+  s.addImage({ path: ssFull, x: 0.65, y: 1.45, w: 2.85, h: 5.2, sizing: { type: "contain", w: 2.85, h: 5.2 }, objectName: "screenshot_dashboard_penuh" });
+  if (fs.existsSync(ssTop)) {
+    s.addImage({ path: ssTop, x: 3.75, y: 1.4, w: 5.5, h: 3.4, objectName: "screenshot_dashboard_atas" });
+  }
+  teks(s, "Kiri: dashboard satu halaman penuh (KPI, 5 insight, 7 grafik, rekomendasi).\nAtas: bagian KPI dan insight card diperbesar.\nDemo langsung menunjukkan filter dan detail WHAT, WHY, SO WHAT, NOW WHAT.",
+    { x: 3.75, y: 5.0, w: 5.5, h: 1.6, fontSize: 13, color: HX.teks2 });
 } else {
   kartu(s, 0.6, 1.4, 8.6, 5.3, { fill: "FFFFFF", line: HX.oranye, lw: 2, name: "screenshot_dashboard" });
   teks(s, "GANTI DENGAN SCREENSHOT DASHBOARD\n(streamlit run dashboard/app.py, lalu screenshot satu layar penuh)",
     { x: 0.9, y: 3.4, w: 8.0, h: 1.2, fontSize: 18, color: HX.oranye, bold: true, align: "center", valign: "middle" });
 }
-const komp = [["5 KPI card", "angka berubah sesuai filter"], ["5 insight card", "WHAT dan NOW WHAT singkat"],
+const komp = [["5 KPI card", "angka berubah sesuai filter"], ["5 insight card", "ringkas + detail WHAT sampai NOW WHAT"],
   ["7 chart interaktif", "hover, zoom, toggle galon/omzet"], ["5 filter", "tanggal, jenis, karyawan, transaksi, status"],
   ["Callout dinamis", "teks insight ikut filter"], ["Rekomendasi + data", "5 aksi, tabel, unduh CSV"]];
 komp.forEach(([a, b], i) => {
