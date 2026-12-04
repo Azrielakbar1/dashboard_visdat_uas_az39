@@ -187,16 +187,17 @@ const rancang = [
   ["Line chart", "Tren harian", "melihat naik turun per hari, Sabtu ditandai lingkaran"],
   ["Stacked bar 100%", "Jenis galon per minggu", "pergeseran komposisi AZ, VIT, CLEO terlihat jelas"],
   ["Bar chart", "% per hari dan per karyawan", "perbandingan antarkategori, satu batang disorot oranye"],
-  ["Bar horizontal", "10 pelanggan teratas", "label kode pelanggan mudah dibaca, urut terbesar"],
+  ["Treemap", "Peta pelanggan", "visualisasi tidak biasa: luas = frekuensi, warna = galon belum kembali"],
+  ["Bar horizontal", "10 pelanggan teratas", "pelengkap treemap, urut terbesar"],
   ["Histogram", "Jumlah galon per transaksi", "melihat sebaran ukuran pesanan"],
 ];
 s.addTable([[hdr("Chart"), hdr("Untuk"), hdr("Alasan")], ...rancang.map((r, i) => r.map((t, j) => ({ text: t,
   options: { bold: j === 0, color: j === 0 ? HX.navy : HX.teks, fill: { color: i % 2 ? HX.latar : "FFFFFF" } } })))],
-  { x: 0.6, y: 1.45, w: 6.6, colW: [1.7, 1.9, 3.0], fontSize: 12, fontFace: "Calibri", border: { type: "solid", color: HX.grid, pt: 0.75 }, rowH: 0.62, valign: "middle" });
+  { x: 0.6, y: 1.45, w: 6.6, colW: [1.7, 1.9, 3.0], fontSize: 12, fontFace: "Calibri", border: { type: "solid", color: HX.grid, pt: 0.75 }, rowH: 0.56, valign: "middle" });
 s.addImage({ path: CH("wireframe_dashboard.png"), x: 7.5, y: 1.45, w: 5.2, h: 3.81, objectName: "wireframe" });
 teks(s, "Layout dashboard: filter di samping, KPI dan insight di atas, chart di tengah, rekomendasi di bawah. Oranye hanya untuk hal yang perlu perhatian.",
   { x: 7.5, y: 5.4, w: 5.2, h: 0.9, fontSize: 13, color: HX.teks2 });
-s.addNotes("Pie chart dan treemap dari rencana UTS diganti bar chart karena perbandingan antarkategori lebih mudah dibaca dengan panjang batang. Palet AZ, VIT, CLEO sudah diuji aman untuk buta warna.");
+s.addNotes("Pie chart dari rencana UTS diganti bar chart karena perbandingan antarkategori lebih mudah dibaca dengan panjang batang. Treemap tetap dipakai sebagai visualisasi tidak biasa untuk memetakan pelanggan inti, tetap, jarang, dan pembeli sekali, dilengkapi bar chart untuk peringkat. Palet AZ, VIT, CLEO sudah diuji aman untuk buta warna.");
 
 // ================= 7. Dashboard Final =================
 s = pres.addSlide({ masterName: "ISI", sectionTitle: "Visualisasi" });

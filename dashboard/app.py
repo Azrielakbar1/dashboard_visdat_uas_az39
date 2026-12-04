@@ -222,7 +222,7 @@ with c2, st.container(border=True):
                            f"{prem.index[-1]} {R(prem.iloc[-1])}%.")
     aksi("pantau omzet AZ, VIT, CLEO tiap minggu, bukan hanya jumlah galon.")
 
-c3, c4, c5 = st.columns(3, gap="medium")
+c3, c4, c5 = st.columns([1, 1.5, 1], gap="medium")
 with c3, st.container(border=True):
     kepala_insight(3, "Anomali", f"Sabtu {R(i3['pct_sabtu'])}%",
                    f"Galon belum kembali hari Sabtu hampir 2 kali hari lain ({R(i3['pct_hari_lain'])}%), "
@@ -245,27 +245,73 @@ with c4, st.container(border=True):
     kepala_insight(4, "Konsentrasi", f"{R(i4['pct_blm_top10'])}%",
                    f"Galon belum kembali ditahan **10 pelanggan** ({R(i4['pct_pelanggan_top10'])}% pelanggan); "
                    f"{i4['top1_kode']} sendiri {i4['top1_blm']} galon.", ":material/groups:")
-    tp = du.top_pelanggan(df)
-    if len(tp):
-        tp = tp.iloc[::-1]
-        fig = go.Figure(go.Bar(x=tp["belum"], y=tp["kode_pelanggan"], orientation="h",
-                               marker_color=[W["navy"]] * (len(tp) - 1) + [W["bocor"]],
-                               text=tp["belum"], textposition="outside", textfont=dict(color=W["teks"], size=11),
-                               customdata=tp[["galon", "transaksi"]],
-                               hovertemplate="%{y}: %{x} galon belum kembali<br>Total beli %{customdata[0]} galon, "
-                                             "%{customdata[1]} transaksi<extra></extra>"))
-        fig.update_xaxes(range=[0, tp["belum"].max() * 1.2], showticklabels=False)
-        fig.update_yaxes(gridcolor="rgba(0,0,0,0)")
-        fig.update_layout(bargap=0.3)
-        tampil(fig, 250, legend=False)
-        catatan_filter(f"{len(tp)} pelanggan ini menahan "
-                       f"{R(tp['belum'].sum() / k['galon_blm'] * 100 if k['galon_blm'] else 0)}% galon belum kembali.")
+    tampilan = st.segmented_control("Tampilan", ["Peta pelanggan", "Peringkat"], default="Peta pelanggan",
+                                    required=True, label_visibility="collapsed", key="tampilan_pelanggan")
+    if tampilan == "Peta pelanggan":
+        sp = du.segmen_pelanggan(df)
+        if len(sp):
+            def warna_belum(v, vmax):
+                # skala oranye satu hue: muda (sedikit) ke tua (banyak galon belum kembali)
+                stop = [(0.0, (252, 233, 220)), (0.5, (232, 116, 44)), (1.0, (156, 63, 15))]
+                t = 0 if vmax == 0 else min(v / vmax, 1)
+                for (t0, c0), (t1, c1) in zip(stop, stop[1:]):
+                    if t <= t1:
+                        f = (t - t0) / (t1 - t0)
+                        rgb = [round(a0 + (a1 - a0) * f) for a0, a1 in zip(c0, c1)]
+                        return "#%02X%02X%02X" % tuple(rgb), ("white" if t > 0.45 else W["teks"])
+            vmax = sp.loc[sp["segmen"] != "Pembeli sekali", "belum"].max()
+            seg = sp.groupby("segmen", sort=False).agg(transaksi=("transaksi", "sum"), belum=("belum", "sum"),
+                                                       n=("kode_pelanggan", "size"))
+            seg = seg.reindex([x for x in du.SEGMEN if x in seg.index])
+            ids, labels, parents, values, colors, fonts, custom = [], [], [], [], [], [], []
+            for nama, r in seg.iterrows():
+                ids.append(nama); labels.append(f"{nama} ({r['n']})" if nama != "Pembeli sekali" else nama)
+                parents.append(""); values.append(int(r["transaksi"])); colors.append("#FFFFFF"); fonts.append(W["teks"])
+                custom.append([int(r["transaksi"]), int(r["belum"])])
+            for _, r in sp.iterrows():
+                # kotak NN adalah gabungan banyak pembeli sekali: abu-abu, bukan skala per pelanggan
+                c, f = (W["abu"], W["teks"]) if r["segmen"] == "Pembeli sekali" else warna_belum(r["belum"], vmax)
+                ids.append(r["kode_pelanggan"]); labels.append(r["kode_pelanggan"]); parents.append(r["segmen"])
+                values.append(int(r["transaksi"])); colors.append(c); fonts.append(f)
+                custom.append([int(r["transaksi"]), int(r["belum"])])
+            fig = go.Figure(go.Treemap(
+                ids=ids, labels=labels, parents=parents, values=values, branchvalues="total", sort=True,
+                marker=dict(colors=colors, line=dict(color="white", width=1.5)),
+                textfont=dict(color=fonts, size=11, family=FONT), texttemplate="<b>%{label}</b><br>%{value} trx",
+                customdata=custom, tiling=dict(pad=2), pathbar=dict(visible=False),
+                hovertemplate="<b>%{label}</b><br>%{customdata[0]} transaksi<br>%{customdata[1]} galon belum kembali"
+                              "<extra></extra>"))
+            fig.update_layout(margin=dict(l=0, r=0, t=4, b=0))
+            tampil(fig, 300, legend=False)
+            inti = seg.loc["Pelanggan inti"] if "Pelanggan inti" in seg.index else None
+            st.caption("Luas kotak = jumlah transaksi (frekuensi). Warna makin tua = makin banyak galon belum kembali "
+                       "per pelanggan; kotak abu-abu = gabungan pembeli sekali. Klik kelompok untuk memperbesar.")
+            if inti is not None and seg["transaksi"].sum() and k["galon_blm"]:
+                catatan_filter(f"10 pelanggan inti = {R(inti['transaksi'] / seg['transaksi'].sum() * 100)}% transaksi "
+                               f"dan menahan {R(inti['belum'] / k['galon_blm'] * 100)}% galon belum kembali.")
+    else:
+        tp = du.top_pelanggan(df)
+        if len(tp):
+            tp = tp.iloc[::-1]
+            fig = go.Figure(go.Bar(x=tp["belum"], y=tp["kode_pelanggan"], orientation="h",
+                                   marker_color=[W["navy"]] * (len(tp) - 1) + [W["bocor"]],
+                                   text=tp["belum"], textposition="outside", textfont=dict(color=W["teks"], size=11),
+                                   customdata=tp[["galon", "transaksi"]],
+                                   hovertemplate="%{y}: %{x} galon belum kembali<br>Total beli %{customdata[0]} galon, "
+                                                 "%{customdata[1]} transaksi<extra></extra>"))
+            fig.update_xaxes(range=[0, tp["belum"].max() * 1.2], showticklabels=False)
+            fig.update_yaxes(gridcolor="rgba(0,0,0,0)")
+            fig.update_layout(bargap=0.3)
+            tampil(fig, 300, legend=False)
+            catatan_filter(f"{len(tp)} pelanggan ini menahan "
+                           f"{R(tp['belum'].sum() / k['galon_blm'] * 100 if k['galon_blm'] else 0)}% galon belum kembali.")
     aksi("rekonsiliasi saldo galon pelanggan inti tiap minggu.")
 
 with c5, st.container(border=True):
-    kepala_insight(5, "Gap SOP", f"K02 {R(i5['k02'])}% vs {R(i5['k01'])}%",
-                   f"Pada transaksi tukar biasa, galon belum kembali bergantung pada karyawan yang melayani "
-                   f"(gap {R(i5['gap_pp'])} poin); K03 yang bekerja sendiri tetap {R(i5['k03'])}%.", ":material/badge:")
+    kepala_insight(5, "Gap SOP", f"K02 {R(i5['k02'])}%",
+                   f"Pada transaksi tukar biasa, galon belum kembali saat dilayani K02 lebih tinggi dari "
+                   f"**K01 ({R(i5['k01'])}%)**, gap {R(i5['gap_pp'])} poin; K03 yang bekerja sendiri tetap {R(i5['k03'])}%.",
+                   ":material/badge:")
     pk = du.per_karyawan_tukar(df)
     if len(pk):
         mx = pk["pct_belum"].max()

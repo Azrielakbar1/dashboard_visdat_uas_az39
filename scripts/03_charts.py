@@ -181,4 +181,51 @@ ax.set_xlabel("Jumlah galon dalam satu transaksi"); ax.set_ylabel("Jumlah transa
 grid_y(ax)
 simpan(fig, "c7_distribusi_jumlah")
 
+# 8. Treemap peta pelanggan (visualisasi tidak biasa, rencana UTS) -------------------
+import squarify  # noqa: E402
+from matplotlib.patches import Rectangle  # noqa: E402
+
+sp = du.segmen_pelanggan(df)
+seg = sp.groupby("segmen", sort=False).agg(transaksi=("transaksi", "sum"), n=("kode_pelanggan", "size"))
+seg = seg.reindex([x for x in du.SEGMEN if x in seg.index]).sort_values("transaksi", ascending=False)
+vmax = sp.loc[sp["segmen"] != "Pembeli sekali", "belum"].max()
+STOP = [(0.0, (252, 233, 220)), (0.5, (232, 116, 44)), (1.0, (156, 63, 15))]
+
+
+def warna_belum(v):
+    t = min(v / vmax, 1) if vmax else 0
+    for (t0, c0), (t1, c1) in zip(STOP, STOP[1:]):
+        if t <= t1:
+            f = (t - t0) / (t1 - t0)
+            return tuple((a0 + (a1 - a0) * f) / 255 for a0, a1 in zip(c0, c1)), t
+
+
+LEBAR, TINGGI, JUDUL = 100.0, 62.0, 3.4
+fig, ax = plt.subplots(figsize=(10, 6.4))
+kotak_seg = squarify.squarify(squarify.normalize_sizes(seg["transaksi"].tolist(), LEBAR, TINGGI), 0, 0, LEBAR, TINGGI)
+for (nama, r), ks in zip(seg.iterrows(), kotak_seg):
+    x, y, dx, dy = ks["x"], ks["y"], ks["dx"], ks["dy"]
+    judul = f"{nama} ({r['n']})" if nama != "Pembeli sekali" else nama
+    ax.text(x + 0.6, y + dy - 0.5, judul, ha="left", va="top", fontsize=9 if dy > 8 else 7.5,
+            fontweight="bold", color=W["teks"])
+    anak = sp[sp["segmen"] == nama].sort_values("transaksi", ascending=False)
+    ih = max(dy - JUDUL, 0.1)
+    kecil = squarify.squarify(squarify.normalize_sizes(anak["transaksi"].tolist(), dx, ih), x, y, dx, ih)
+    for (_, c), kc in zip(anak.iterrows(), kecil):
+        # kotak NN adalah gabungan 58 pembeli, jadi tidak diwarnai skala per pelanggan
+        warna, t = ((0.722, 0.761, 0.8), 0) if nama == "Pembeli sekali" else warna_belum(c["belum"])
+        ax.add_patch(Rectangle((kc["x"], kc["y"]), kc["dx"], kc["dy"], facecolor=warna, edgecolor="white", lw=1.2))
+        if kc["dx"] > 4.2 and kc["dy"] > 3.2:
+            ax.text(kc["x"] + 0.5, kc["y"] + kc["dy"] - 0.5, f"{c['kode_pelanggan']}\n{c['transaksi']} trx",
+                    ha="left", va="top", fontsize=7.5 if kc["dx"] > 7 else 6.2,
+                    color="white" if t > 0.45 else W["teks"], fontweight="bold")
+    ax.add_patch(Rectangle((x, y), dx, dy, fill=False, edgecolor="white", lw=3))
+ax.set_xlim(0, LEBAR); ax.set_ylim(0, TINGGI); ax.axis("off")
+ax.set_title("Peta pelanggan: luas = jumlah transaksi, warna = galon belum kembali", pad=8)
+sm = plt.cm.ScalarMappable(cmap=matplotlib.colors.LinearSegmentedColormap.from_list(
+    "oranye", [tuple(v / 255 for v in c) for _, c in STOP]), norm=plt.Normalize(0, vmax))
+cb = fig.colorbar(sm, ax=ax, orientation="horizontal", fraction=0.04, pad=0.02, aspect=50)
+cb.set_label("Galon belum kembali per pelanggan", color=W["teks2"]); cb.outline.set_visible(False)
+simpan(fig, "c8_treemap_pelanggan")
+
 print("Grafik tersimpan di", OUT)

@@ -229,14 +229,15 @@ isi.push(TABLE(["No", "KPI", "Rumus", "Nilai"], [
 // 9. Visualisasi & dashboard
 isi.push(h1("9. Visualisasi dan Dashboard"));
 isi.push(h2("9.1 Realisasi Rancangan Visualisasi"));
-isi.push(P("Rencana visualisasi pada Bagian 7 direalisasikan dengan beberapa penyesuaian agar perbandingan lebih mudah dibaca (Tabel 7). Pie chart diganti stacked bar 100% karena mata lebih akurat membandingkan panjang batang daripada sudut, dan karena perlu membandingkan dua ukuran sekaligus (porsi transaksi dan porsi galon belum kembali). Treemap diganti bar chart horizontal karena tujuan utamanya adalah mengurutkan pelanggan, dan label kode pelanggan lebih mudah dibaca pada batang horizontal."));
+isi.push(P("Rencana visualisasi pada Bagian 7 direalisasikan dengan beberapa penyesuaian agar perbandingan lebih mudah dibaca (Tabel 7). Pie chart diganti stacked bar 100% karena mata lebih akurat membandingkan panjang batang daripada sudut, dan karena perlu membandingkan dua ukuran sekaligus (porsi transaksi dan porsi galon belum kembali). Treemap tetap direalisasikan sebagai visualisasi tidak biasa untuk memetakan pelanggan inti, pelanggan tetap, pelanggan jarang, dan pembeli sekali, dengan luas kotak menunjukkan frekuensi transaksi dan warna menunjukkan galon belum kembali. Karena luas kotak sulit dibandingkan dengan tepat, treemap dilengkapi bar chart horizontal untuk mengurutkan sepuluh pelanggan dengan galon belum kembali terbanyak."));
 isi.push(capTabel("Realisasi visualisasi pada dashboard"));
 isi.push(TABLE(["Visualisasi", "Rencana UTS", "Alasan pemilihan"], [
   ["Stacked bar 100%: kontribusi pinjam galon", "Pie chart", "Membandingkan porsi transaksi dengan porsi galon belum kembali dalam satu skala"],
   ["Line chart: tren harian galon terjual dan belum kembali", "Line chart", "Tren per hari; hari Sabtu ditandai, periode Ramadan dan pergantian karyawan diberi anotasi"],
   ["Stacked bar 100%: komposisi jenis galon per minggu", "Stacked bar chart", "Pergeseran AZ, VIT, CLEO terlihat jelas; dapat diganti ke ukuran omzet"],
   ["Bar chart: % galon belum kembali per hari", "Baru", "Membandingkan 7 hari, Sabtu disorot oranye"],
-  ["Bar horizontal: 10 pelanggan teratas", "Treemap", "Mengurutkan pelanggan, label mudah dibaca"],
+  ["Treemap: peta pelanggan menurut frekuensi transaksi", "Treemap", "Visualisasi tidak biasa; memetakan pelanggan inti, tetap, jarang, dan pembeli sekali; warna menunjukkan galon belum kembali"],
+  ["Bar horizontal: 10 pelanggan teratas", "Pelengkap treemap", "Mengurutkan pelanggan dengan tepat, label mudah dibaca"],
   ["Bar chart: % per karyawan (transaksi tukar)", "Baru", "Membandingkan karyawan secara adil tanpa transaksi pinjam"],
   ["Histogram: jumlah galon per transaksi", "Histogram", "Sebaran ukuran pesanan"],
 ], [3400, 1700, 3900]));
@@ -275,7 +276,7 @@ const insight = [
     y: `Sabtu menjadi hari pelanggan meminjam galon: ${R(i3.pct_trx_pinjam_sabtu)}% transaksi Sabtu adalah pinjam galon, dibandingkan ${R(i3.pct_trx_pinjam_lain)}% pada hari lain, dan Sabtu menyumbang ${R(i3.pct_pinjam_sabtu)}% seluruh galon pinjaman. Bahkan pada transaksi tukar biasa, Sabtu tetap lebih tinggi (${R(i3.pct_tukar_sabtu)}% dibanding ${R(i3.pct_tukar_lain)}%), kemungkinan karena pelanggan akhir pekan tidak membawa galon kosong.`,
     s: `Satu hari dalam seminggu menyumbang ${R(i3.pct_blm_dari_sabtu)}% seluruh galon belum kembali (${i3.blm_sabtu} galon).`,
     n: `Catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon. Setiap hari Sabtu mencatat nama dan jumlah galon yang belum kembali dari pelanggan terdaftar, lalu menagihnya pada hari Senin. Pembeli sekali (kode NN) tidak dapat dihubungi kembali, sehingga galon hanya dibawa pulang jika ada galon kosong pengganti atau uang jaminan galon yang dikembalikan saat galon kembali. Pembeli sekali hanya menyumbang ${i3.blm_sabtu_nn} galon (${R(i3.pct_blm_sabtu_nn)}%) dari galon belum kembali hari Sabtu; tanpa mereka, Sabtu tetap ${R(i3.pct_sabtu_tanpa_nn)}% dibanding hari lain ${R(i3.pct_lain_tanpa_nn)}%.` },
-  { t: "10.4 Insight 4: Sepuluh pelanggan inti menahan hampir separuh galon", img: "c4_top10_pelanggan.png", cap: "Sepuluh pelanggan dengan galon belum kembali terbanyak",
+  { t: "10.4 Insight 4: Sepuluh pelanggan inti menahan hampir separuh galon", img: "c4_top10_pelanggan.png", cap: "Sepuluh pelanggan dengan galon belum kembali terbanyak", img2: "c8_treemap_pelanggan.png", cap2: "Peta pelanggan (treemap) menurut frekuensi transaksi dan galon belum kembali",
     w: `Dari ${i4.n_pelanggan} pelanggan terdaftar, 10 pelanggan dengan pembelian terbanyak (${R(i4.pct_pelanggan_top10)}% pelanggan) membeli ${R(i4.pct_galon_top10)}% galon. Sementara itu, 10 pelanggan yang paling banyak menahan galon memegang ${R(i4.pct_blm_top10)}% galon belum kembali (${i4.blm_top10} galon), dan ${i4.irisan} di antaranya adalah pelanggan yang sama. Pelanggan ${i4.top1_kode} sendiri menahan ${i4.top1_blm} galon (${R(i4.top1_pct)}%).`,
     y: "Pelanggan inti memesan paling sering dan dalam jumlah banyak, sehingga selisih kecil pada setiap transaksi menumpuk menjadi saldo galon yang besar.",
     s: "Masalah galon tidak tersebar merata. Menangani 10 pelanggan sudah menyentuh hampir separuh galon yang belum kembali tanpa perlu mengganggu pelanggan lain.",
@@ -293,7 +294,7 @@ insight.forEach((x) => {
   isi.push(P(`**SO WHAT.** ${x.s}`, { noIndent: true, after: 60 }));
   isi.push(P(`**NOW WHAT.** ${x.n}`, { noIndent: true, after: 60 }));
   isi.push(IMG(CH(x.img), x.img.startsWith("c1") ? 520 : 470)); isi.push(capGambar(x.cap));
-  if (x.img2) { isi.push(IMG(CH(x.img2), x.img2.startsWith("c6") ? 580 : 470)); isi.push(capGambar(x.cap2)); }
+  if (x.img2) { isi.push(IMG(CH(x.img2), x.img2.startsWith("c6") || x.img2.startsWith("c8") ? 580 : 470)); isi.push(capGambar(x.cap2)); }
 });
 isi.push(P(`Sebagai pelengkap tujuan kedua, ${R(M.distribusi.pct_1_3_galon)}% transaksi berisi 1 sampai 3 galon dengan rata-rata ${R(k.rata_galon_per_transaksi, 2)} galon per transaksi, dan hanya ada satu pesanan 10 galon dari pelanggan pedagang (Gambar ${CAP_GAMBAR.length + 1}).`));
 isi.push(IMG(CH("c7_distribusi_jumlah.png"), 420)); isi.push(capGambar("Distribusi jumlah galon per transaksi"));

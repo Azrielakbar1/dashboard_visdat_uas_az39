@@ -171,6 +171,34 @@ def bagi_dua_periode(df):
     return df[df["tanggal_pesanan"] < batas], df[df["tanggal_pesanan"] >= batas]
 
 
+SEGMEN = ["Pelanggan inti", "Pelanggan tetap", "Pelanggan jarang", "Pembeli sekali"]
+
+
+def segmen_pelanggan(df) -> pd.DataFrame:
+    """Satu baris per pelanggan untuk treemap: frekuensi transaksi, galon, galon belum kembali, dan segmennya.
+
+    Pelanggan inti   = 10 pelanggan terdaftar dengan transaksi terbanyak (pada data terfilter)
+    Pelanggan tetap  = pelanggan terdaftar lain dengan 3 transaksi atau lebih
+    Pelanggan jarang = pelanggan terdaftar dengan 1 sampai 2 transaksi
+    Pembeli sekali   = semua kode NN, digabung menjadi satu kotak (tiap kode hanya muncul sekali)
+    """
+    nn = df["kode_pelanggan"].str.startswith("NN")
+    g = df[~nn].groupby("kode_pelanggan").agg(
+        transaksi=("id_pesanan", "size"), galon=("jumlah_galon_dipesan", "sum"),
+        belum=("galon_belum_kembali", "sum")).reset_index()
+    g = g.sort_values(["transaksi", "galon"], ascending=False)
+    g["segmen"] = "Pelanggan tetap"
+    g.loc[g["transaksi"] <= 2, "segmen"] = "Pelanggan jarang"
+    g.loc[g.index[:10], "segmen"] = "Pelanggan inti"
+    if nn.any():
+        d = df[nn]
+        g = pd.concat([g, pd.DataFrame([{"kode_pelanggan": f"NN ({nn.sum()} pembeli)", "transaksi": int(nn.sum()),
+                                         "galon": int(d["jumlah_galon_dipesan"].sum()),
+                                         "belum": int(d["galon_belum_kembali"].sum()), "segmen": "Pembeli sekali"}])],
+                      ignore_index=True)
+    return g
+
+
 def fmt_ribu(x) -> str:
     return f"{int(round(x)):,}".replace(",", ".")
 
