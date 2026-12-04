@@ -3,8 +3,8 @@ base = "light"
 
 # Palet terkunci project (sama dengan poster dan PPT)
 primaryColor = "#1F6AA5"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F5F8"
+backgroundColor = "#F4F6FA"
+secondaryBackgroundColor = "#FFFFFF"
 textColor = "#1F2A37"
 borderColor = "#E3E7ED"
 showWidgetBorder = true
