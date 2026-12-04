@@ -211,7 +211,7 @@ if (fs.existsSync(ssFull)) {
   if (fs.existsSync(ssTop)) {
     s.addImage({ path: ssTop, x: 3.75, y: 1.4, w: 5.5, h: 3.4, objectName: "screenshot_dashboard_atas" });
   }
-  teks(s, "Kiri: dashboard satu halaman penuh (KPI, 5 insight, 7 grafik, rekomendasi).\nAtas: bagian KPI dan insight card diperbesar.\nDemo langsung menunjukkan filter dan detail WHAT, WHY, SO WHAT, NOW WHAT.",
+  teks(s, "Kiri: dashboard satu halaman penuh berisi KPI, 5 insight, grafik, dan rekomendasi.\nTengah: bagian KPI dan insight card diperbesar.\nDemo langsung menunjukkan filter dan detail WHAT, WHY, SO WHAT, NOW WHAT.",
     { x: 3.75, y: 5.0, w: 5.5, h: 1.6, fontSize: 13, color: HX.teks2 });
 } else {
   kartu(s, 0.6, 1.4, 8.6, 5.3, { fill: "FFFFFF", line: HX.oranye, lw: 2, name: "screenshot_dashboard" });
