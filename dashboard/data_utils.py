@@ -192,7 +192,7 @@ def segmen_pelanggan(df) -> pd.DataFrame:
     g.loc[g.index[:10], "segmen"] = "Pelanggan inti"
     if nn.any():
         d = df[nn]
-        g = pd.concat([g, pd.DataFrame([{"kode_pelanggan": f"NN ({nn.sum()} pembeli)", "transaksi": int(nn.sum()),
+        g = pd.concat([g, pd.DataFrame([{"kode_pelanggan": f"NN, {nn.sum()} pembeli", "transaksi": int(nn.sum()),
                                          "galon": int(d["jumlah_galon_dipesan"].sum()),
                                          "belum": int(d["galon_belum_kembali"].sum()), "segmen": "Pembeli sekali"}])],
                       ignore_index=True)

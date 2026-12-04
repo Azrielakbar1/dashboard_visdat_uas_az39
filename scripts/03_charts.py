@@ -205,7 +205,7 @@ fig, ax = plt.subplots(figsize=(10, 6.4))
 kotak_seg = squarify.squarify(squarify.normalize_sizes(seg["transaksi"].tolist(), LEBAR, TINGGI), 0, 0, LEBAR, TINGGI)
 for (nama, r), ks in zip(seg.iterrows(), kotak_seg):
     x, y, dx, dy = ks["x"], ks["y"], ks["dx"], ks["dy"]
-    judul = f"{nama} ({r['n']})" if nama != "Pembeli sekali" else nama
+    judul = f"{nama} · {r['n']}" if nama != "Pembeli sekali" else nama
     ax.text(x + 0.6, y + dy - 0.5, judul, ha="left", va="top", fontsize=9 if dy > 8 else 7.5,
             fontweight="bold", color=W["teks"])
     anak = sp[sp["segmen"] == nama].sort_values("transaksi", ascending=False)

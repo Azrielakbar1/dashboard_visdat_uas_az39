@@ -34,7 +34,12 @@ st.markdown("""
   [data-testid="stMetricValue"] {font-family: "Bricolage Grotesque", sans-serif;
                                  font-variant-numeric: tabular-nums; letter-spacing: -0.01em;}
   [data-testid="stMetricLabel"] p {font-weight: 500;}
-  .stCaption, [data-testid="stCaptionContainer"] {font-variant-numeric: tabular-nums;}
+  .stCaption, [data-testid="stCaptionContainer"] {font-variant-numeric: tabular-nums; color: #4B5563 !important;}
+  .catatan {background: #EAF1F8; border-radius: 8px; padding: 10px 12px; margin: 4px 0 8px;
+            font-size: 14px; line-height: 1.5; color: #1F2A37; font-variant-numeric: tabular-nums;}
+  .catatan b {color: #0B3D6B;}
+  .aksi {font-size: 14px; line-height: 1.5; color: #1F2A37; margin: 2px 0 4px;}
+  .aksi b {color: #1F6AA5;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -73,11 +78,12 @@ def kepala_insight(no, jenis, nilai, kalimat, ikon):
 
 
 def aksi(teks):
-    st.caption(f":material/arrow_forward: **Aksi:** {teks}")
+    st.markdown(f'<div class="aksi"><b>Aksi:</b> {teks}</div>', unsafe_allow_html=True)
 
 
 def catatan_filter(teks):
-    st.caption(f":material/filter_alt: Pada filter ini: {teks}")
+    """Angka yang ikut filter: kotak biru muda supaya terbaca jelas (oranye khusus untuk masalah)."""
+    st.markdown(f'<div class="catatan"><b>Pada filter ini:</b> {teks}</div>', unsafe_allow_html=True)
 
 
 @st.cache_data
@@ -112,8 +118,8 @@ with filter_box:
     transaksi = st.multiselect("Jenis transaksi", ["Tukar galon", "Pinjam galon depo"],
                                default=["Tukar galon", "Pinjam galon depo"])
     status = st.multiselect("Status pelanggan", ["Lama", "Baru"], default=["Lama", "Baru"])
-    st.caption("Status Baru = transaksi pertama pelanggan pada data atau pembeli sekali (kode NN). "
-               "Pinjam galon depo = transaksi yang memakai galon pinjaman.")
+    st.caption("Status Baru berarti transaksi pertama pelanggan pada data atau pembeli sekali berkode NN. "
+               "Pinjam galon depo berarti transaksi yang memakai galon pinjaman.")
 
 if isinstance(rentang, (list, tuple)) and len(rentang) == 2:
     t_awal, t_akhir = rentang
@@ -123,7 +129,7 @@ else:
 
 df = du.filter_data(df_all, t_awal, t_akhir, jenis, karyawan, transaksi, status)
 if len(df) != len(df_all):
-    st.caption(f":material/filter_alt: Filter aktif: {F(len(df))} dari 1.000 transaksi, "
+    st.caption(f"Filter aktif: {F(len(df))} dari 1.000 transaksi, "
                f"{t_awal:%d %b} sampai {t_akhir:%d %b %Y}.")
 if df.empty:
     st.warning("Tidak ada transaksi untuk kombinasi filter ini. Longgarkan filter.", icon=":material/search_off:")
@@ -131,7 +137,7 @@ if df.empty:
 
 # ------------------------------------------------------------------ 1. Ringkasan (KPI)
 st.header("Ringkasan", anchor=False,
-          help="Lima KPI final. Angka mengikuti filter; delta membandingkan paruh akhir dengan paruh awal periode terpilih.")
+          help="Lima KPI final. Angka mengikuti filter, dan delta membandingkan paruh akhir dengan paruh awal periode terpilih.")
 k = du.kpi(df)
 h = du.kpi_harian(df)
 awal, akhir = du.bagi_dua_periode(df)
@@ -157,22 +163,22 @@ with st.container(horizontal=True, gap="small"):
     st.metric("Galon belum kembali", f"{R(k['pct_blm'])}%", ubah("pct_blm", poin=True), delta_color="inverse",
               delta_description=f"{F(k['galon_blm'])} dari {F(k['total_galon'])} galon",
               icon=":material/assignment_late:", border=True, chart_data=h["pct_belum"].round(1).tolist(), chart_type="area",
-              help="Per transaksi max(dipesan dikurangi kembali, 0). Kelebihan galon kembali dihitung 0, tidak dinetting.")
+              help="Dihitung per transaksi sebagai galon dipesan dikurangi galon kembali, minimal 0. Kelebihan galon kembali tidak dipakai untuk menutup kekurangan transaksi lain.")
     st.metric("Galon dipinjamkan depo", F(k["dipinjamkan"]), ubah("dipinjamkan"), delta_color="off",
               delta_description=banding, icon=":material/swap_horiz:", border=True,
               chart_data=h["dipinjam"].tolist(), chart_type="bar")
 
 # ------------------------------------------------------------------ 2. Lima insight
 st.header("Lima insight utama", anchor=False,
-          help="Angka besar di setiap kartu dihitung dari seluruh data (1.000 transaksi), sama dengan laporan, PPT, "
-               "dan poster. Grafik dan baris 'Pada filter ini' mengikuti filter.")
+          help="Angka besar di setiap kartu dihitung dari seluruh 1.000 transaksi, sama dengan laporan, PPT, "
+               "dan poster. Grafik dan kotak 'Pada filter ini' mengikuti filter.")
 
 c1, c2 = st.columns([1, 1.25], gap="medium")
 with c1, st.container(border=True):
     kepala_insight(1, "Kontribusi", f"{i1['blm_pinjam']} + {i1['blm_tukar']} galon",
-                   f"Galon belum kembali berasal dari **dua masalah berbeda**: galon pinjaman "
-                   f"({R(i1['pct_pinjam_lama'])}% dipinjam pelanggan lama, {i1['top_peminjam']} sampai "
-                   f"{i1['top_peminjam_kali']} kali) dan galon kurang saat tukar.", ":material/call_split:")
+                   f"Galon belum kembali berasal dari **dua masalah berbeda**, yaitu galon pinjaman dan galon "
+                   f"kurang saat tukar. Sebanyak {R(i1['pct_pinjam_lama'])}% galon pinjaman dipinjam pelanggan lama, "
+                   f"{i1['top_peminjam']} bahkan meminjam {i1['top_peminjam_kali']} kali.", ":material/call_split:")
     kt = du.kontribusi_transaksi(df)
     if len(kt):
         fig = go.Figure()
@@ -192,10 +198,10 @@ with c1, st.container(border=True):
         tampil(fig, 210)
         pj = kt.set_index("jenis_transaksi")
         if "Pinjam galon depo" in pj.index:
-            catatan_filter(f"transaksi pinjam {R(pj.loc['Pinjam galon depo', '% transaksi'])}% transaksi, menyumbang "
-                           f"{R(pj.loc['Pinjam galon depo', '% galon belum kembali'])}% galon belum kembali; "
-                           f"{R(du.pct_pinjam_lama(df))}% galon pinjaman dipinjam pelanggan lama.")
-    aksi("buku saldo pinjaman; pinjam lagi hanya jika pinjaman lama sudah kembali.")
+            catatan_filter(f"transaksi pinjam hanya {R(pj.loc['Pinjam galon depo', '% transaksi'])}% transaksi, tetapi "
+                           f"menyumbang {R(pj.loc['Pinjam galon depo', '% galon belum kembali'])}% galon belum kembali. "
+                           f"Sebanyak {R(du.pct_pinjam_lama(df))}% galon pinjaman dipinjam pelanggan lama.")
+    aksi("buat buku saldo pinjaman, dan pinjamkan galon lagi hanya jika pinjaman lama sudah kembali.")
 
 with c2, st.container(border=True):
     kepala_insight(2, "Tren", f"+{R(i2['chg_galon'])}% galon, {R(i2['chg_omzet'])}% omzet",
@@ -214,19 +220,20 @@ with c2, st.container(border=True):
                                  hovertemplate="%{x} · " + j + ": %{y:.1f}%<extra></extra>"))
         fig.update_layout(barmode="stack", bargap=0.35)
         fig.update_yaxes(range=[0, 100], ticksuffix="%", title=f"Porsi {ukuran.lower()}")
-        fig.update_xaxes(title="Minggu ke- (M7 hanya 1 hari, tidak ditampilkan)")
+        fig.update_xaxes(title="Minggu ke-")
         tampil(fig, 250)
+        st.caption("Minggu ke-7 tidak ditampilkan karena hanya berisi 1 hari.")
         prem = kom.reindex(columns=["VIT", "CLEO"]).fillna(0).sum(axis=1)
         if len(prem) >= 2:
-            catatan_filter(f"porsi VIT+CLEO ({ukuran.lower()}) {prem.index[0]} {R(prem.iloc[0])}%, "
-                           f"{prem.index[-1]} {R(prem.iloc[-1])}%.")
+            catatan_filter(f"porsi VIT+CLEO menurut {ukuran.lower()} berubah dari {R(prem.iloc[0])}% di {prem.index[0]} "
+                           f"menjadi {R(prem.iloc[-1])}% di {prem.index[-1]}.")
     aksi("pantau omzet AZ, VIT, CLEO tiap minggu, bukan hanya jumlah galon.")
 
 c3, c4, c5 = st.columns([1, 1.5, 1], gap="medium")
 with c3, st.container(border=True):
     kepala_insight(3, "Anomali", f"Sabtu {R(i3['pct_sabtu'])}%",
-                   f"Galon belum kembali hari Sabtu hampir 2 kali hari lain ({R(i3['pct_hari_lain'])}%), "
-                   f"terjadi di {i3['sabtu_di_atas']} dari {i3['jumlah_sabtu']} Sabtu.", ":material/event_busy:")
+                   f"Galon belum kembali hari Sabtu hampir 2 kali hari lain yang hanya {R(i3['pct_hari_lain'])}%, "
+                   f"dan terjadi di {i3['sabtu_di_atas']} dari {i3['jumlah_sabtu']} Sabtu.", ":material/event_busy:")
     ph = du.per_hari(df)
     if len(ph):
         fig = go.Figure(go.Bar(x=[x[:3] for x in ph["nama_hari"]], y=ph["pct_belum"],
@@ -238,13 +245,13 @@ with c3, st.container(border=True):
         fig.update_yaxes(ticksuffix="%", range=[0, max(ph["pct_belum"].max() * 1.22, 10)])
         fig.update_layout(bargap=0.3)
         tampil(fig, 250, legend=False)
-        st.caption(f"Garis titik: rata-rata semua hari ({R(k['pct_blm'])}%).")
-    aksi("catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon.")
+        st.caption(f"Garis titik menunjukkan rata-rata semua hari, yaitu {R(k['pct_blm'])}%.")
+    aksi("catat Sabtu, tagih Senin, dan minta pembeli sekali membayar jaminan galon.")
 
 with c4, st.container(border=True):
     kepala_insight(4, "Konsentrasi", f"{R(i4['pct_blm_top10'])}%",
-                   f"Galon belum kembali ditahan **10 pelanggan** ({R(i4['pct_pelanggan_top10'])}% pelanggan); "
-                   f"{i4['top1_kode']} sendiri {i4['top1_blm']} galon.", ":material/groups:")
+                   f"Galon belum kembali paling banyak ditahan **10 pelanggan**, atau {R(i4['pct_pelanggan_top10'])}% "
+                   f"dari seluruh pelanggan. {i4['top1_kode']} sendiri menahan {i4['top1_blm']} galon.", ":material/groups:")
     tampilan = st.segmented_control("Tampilan", ["Peta pelanggan", "Peringkat"], default="Peta pelanggan",
                                     required=True, label_visibility="collapsed", key="tampilan_pelanggan")
     if tampilan == "Peta pelanggan":
@@ -265,7 +272,7 @@ with c4, st.container(border=True):
             seg = seg.reindex([x for x in du.SEGMEN if x in seg.index])
             ids, labels, parents, values, colors, fonts, custom = [], [], [], [], [], [], []
             for nama, r in seg.iterrows():
-                ids.append(nama); labels.append(f"{nama} ({r['n']})" if nama != "Pembeli sekali" else nama)
+                ids.append(nama); labels.append(f"{nama} · {r['n']}" if nama != "Pembeli sekali" else nama)
                 parents.append(""); values.append(int(r["transaksi"])); colors.append("#FFFFFF"); fonts.append(W["teks"])
                 custom.append([int(r["transaksi"]), int(r["belum"])])
             for _, r in sp.iterrows():
@@ -284,11 +291,11 @@ with c4, st.container(border=True):
             fig.update_layout(margin=dict(l=0, r=0, t=4, b=0))
             tampil(fig, 300, legend=False)
             inti = seg.loc["Pelanggan inti"] if "Pelanggan inti" in seg.index else None
-            st.caption("Luas kotak = jumlah transaksi (frekuensi). Warna makin tua = makin banyak galon belum kembali "
-                       "per pelanggan; kotak abu-abu = gabungan pembeli sekali. Klik kelompok untuk memperbesar.")
+            st.caption("Luas kotak menunjukkan jumlah transaksi. Makin tua warnanya, makin banyak galon belum kembali. "
+                       "Kotak abu-abu adalah gabungan pembeli sekali. Klik kelompok untuk memperbesar.")
             if inti is not None and seg["transaksi"].sum() and k["galon_blm"]:
-                catatan_filter(f"10 pelanggan inti = {R(inti['transaksi'] / seg['transaksi'].sum() * 100)}% transaksi "
-                               f"dan menahan {R(inti['belum'] / k['galon_blm'] * 100)}% galon belum kembali.")
+                catatan_filter(f"10 pelanggan inti melakukan {R(inti['transaksi'] / seg['transaksi'].sum() * 100)}% "
+                               f"transaksi dan menahan {R(inti['belum'] / k['galon_blm'] * 100)}% galon belum kembali.")
     else:
         tp = du.top_pelanggan(df)
         if len(tp):
@@ -309,8 +316,8 @@ with c4, st.container(border=True):
 
 with c5, st.container(border=True):
     kepala_insight(5, "Gap SOP", f"K02 {R(i5['k02'])}%",
-                   f"Pada transaksi tukar biasa, galon belum kembali saat dilayani K02 lebih tinggi dari "
-                   f"**K01 ({R(i5['k01'])}%)**, gap {R(i5['gap_pp'])} poin; K03 yang bekerja sendiri tetap {R(i5['k03'])}%.",
+                   f"Pada transaksi tukar biasa, galon belum kembali saat dilayani K02 lebih tinggi {R(i5['gap_pp'])} poin "
+                   f"dari K01 yang {R(i5['k01'])}%. K03 yang bekerja sendiri tetap rendah di {R(i5['k03'])}%.",
                    ":material/badge:")
     pk = du.per_karyawan_tukar(df)
     if len(pk):
@@ -324,14 +331,14 @@ with c5, st.container(border=True):
         fig.update_layout(bargap=0.45)
         tampil(fig, 250, legend=False)
     else:
-        st.info("Tidak ada transaksi tukar galon pada filter ini.", icon=":material/info:")
+        st.info("Tidak ada transaksi tukar galon pada filter ini.")
     aksi("hitung galon kosong tiap ganti shift atau saat tutup depo.")
 
 # ------------------------------------------------------------------ 3. Konteks
 st.header("Konteks", anchor=False, help="Grafik pendukung untuk membaca kelima insight.")
 c6, c7 = st.columns([1.9, 1], gap="medium")
 with c6, st.container(border=True):
-    judul_kartu("Tren harian", "Galon terjual dan galon belum kembali per hari; lingkaran = hari Sabtu")
+    judul_kartu("Tren harian", "Galon terjual dan galon belum kembali per hari. Lingkaran menandai hari Sabtu.")
     hh = du.harian(df)
     fig = go.Figure()
     t0, t1 = hh["tanggal_pesanan"].min(), hh["tanggal_pesanan"].max()
@@ -378,26 +385,28 @@ with c7, st.container(border=True):
 st.header("Impact & Recommendation", anchor=False,
           help="Lima langkah sederhana tanpa aplikasi baru, satu untuk setiap insight.")
 rek = [
-    (":material/menu_book:", "Buku saldo pinjaman",
-     f"Catat pinjaman per pelanggan dan tenggatnya; pinjam lagi hanya jika yang lama kembali. Menyentuh {R(i1['pct_blm_dari_pinjam'])}% galon belum kembali."),
-    (":material/event_available:", "Catat Sabtu, tagih Senin",
-     f"Fokus di hari paling bocor; Sabtu menyumbang {R(i3['pct_blm_dari_sabtu'])}% galon belum kembali. "
-     f"Pembeli sekali membayar jaminan galon, dikembalikan saat galon kembali."),
-    (":material/handshake:", "Rekonsiliasi pelanggan inti",
+    ("Buku saldo pinjaman",
+     f"Catat pinjaman per pelanggan beserta tenggatnya, dan pinjamkan lagi hanya jika yang lama kembali. "
+     f"Langkah ini menyentuh {R(i1['pct_blm_dari_pinjam'])}% galon belum kembali."),
+    ("Catat Sabtu, tagih Senin",
+     f"Fokus di hari paling bocor, karena Sabtu menyumbang {R(i3['pct_blm_dari_sabtu'])}% galon belum kembali. "
+     f"Pembeli sekali membayar jaminan galon yang dikembalikan saat galon kembali."),
+    ("Rekonsiliasi pelanggan inti",
      f"Cukup 10 pelanggan untuk menangani {R(i4['pct_blm_top10'])}% galon belum kembali."),
-    (":material/inventory_2:", "Hitung galon kosong per shift",
+    ("Hitung galon kosong per shift",
      f"Jika semua setara K01, sekitar {i5['potensi_galon']} galon tambahan kembali dalam periode yang sama."),
-    (":material/monitoring:", "Pantau omzet AZ, VIT, CLEO",
-     f"VIT+CLEO {R(i2['pct_galon_premium'])}% galon tetapi {R(i2['pct_omzet_premium'])}% omzet; jaga stok dan pembelinya."),
+    ("Pantau omzet AZ, VIT, CLEO",
+     f"VIT+CLEO hanya {R(i2['pct_galon_premium'])}% galon tetapi {R(i2['pct_omzet_premium'])}% omzet, "
+     f"jadi jaga stok dan pembelinya."),
 ]
 with st.container(horizontal=True, gap="small"):
-    for no, (ikon, judul, isi) in enumerate(rek, start=1):
+    for no, (judul, isi) in enumerate(rek, start=1):
         with st.container(border=True):
-            st.markdown(f"{ikon} **{no}. {judul}**")
+            st.markdown(f"**{no}. {judul}**")
             st.caption(isi)
 
 # ------------------------------------------------------------------ 5. Data
-with st.expander("Data transaksi (sesuai filter)", icon=":material/table:"):
+with st.expander("Data transaksi sesuai filter"):
     kolom = ["id_pesanan", "tanggal_pesanan", "nama_hari", "kode_pelanggan", "status_pelanggan", "jenis_galon",
              "jumlah_galon_dipesan", "galon_dipakai", "galon_kembali", "galon_belum_kembali",
              "total_harga", "kode_karyawan", "jenis_transaksi"]
@@ -407,6 +416,6 @@ with st.expander("Data transaksi (sesuai filter)", icon=":material/table:"):
     st.download_button("Unduh CSV", tabel.to_csv(index=False).encode("utf-8"), file_name="galon_az39_filter.csv",
                        mime="text/csv", icon=":material/download:")
 
-st.caption("Definisi galon belum kembali: per transaksi max(jumlah_galon_dipesan dikurangi galon_kembali, 0); kelebihan "
-           "galon kembali dihitung 0 dan tidak dinetting. Muhammad Azriel Akbar (2410817110011) · Python, pandas, "
-           "Plotly, Streamlit.")
+st.caption("Galon belum kembali dihitung per transaksi sebagai galon dipesan dikurangi galon kembali, minimal 0. "
+           "Kelebihan galon kembali tidak dipakai untuk menutup kekurangan transaksi lain. "
+           "Muhammad Azriel Akbar, NIM 2410817110011 · Python, pandas, Plotly, Streamlit.")

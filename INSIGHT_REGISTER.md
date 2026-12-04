@@ -42,37 +42,37 @@ Angka pendukung lain: total omzet Rp21,48 juta; 84,0% transaksi berisi 1 sampai 
 ## Insight utama (5 insight)
 
 ### Insight 1. Galon belum kembali berasal dari dua masalah berbeda (KONTRIBUSI)
-- WHAT: Angka 29,5% galon belum kembali (674 galon) terdiri dari dua bagian. 373 galon (55,3%) adalah galon pinjaman depo, padahal transaksi pinjam hanya 15,9% transaksi. 301 galon (44,7%) adalah kekurangan galon kosong saat tukar biasa (15,7% dari 1.912 galon tukar). Galon pinjaman ternyata bukan untuk pelanggan baru: 85,0% (317 galon) dipinjam pelanggan lama, dan 33 dari 67 peminjam meminjam lebih dari sekali (C032 sampai 13 kali).
+- WHAT: Angka 29,5% galon belum kembali, atau 674 galon, terdiri dari dua bagian. Sebanyak 373 galon atau 55,3% adalah galon pinjaman depo, padahal transaksi pinjam hanya 15,9% dari seluruh transaksi. Sisanya, 301 galon atau 44,7%, adalah kekurangan galon kosong saat tukar biasa. Galon pinjaman ternyata bukan untuk pelanggan baru. Sebanyak 85,0% galon pinjaman dipinjam pelanggan lama, dan 33 dari 67 peminjam meminjam lebih dari sekali, C032 bahkan sampai 13 kali.
 - WHY: Depo tidak punya catatan saldo pinjaman, jadi pelanggan yang pinjaman lamanya belum kembali tetap bisa meminjam lagi. Kekurangan saat tukar terjadi karena galon kosong tidak selalu dihitung di kasir.
 - SO WHAT: Dua masalah ini butuh dua solusi berbeda. Jika hanya dilihat sebagai satu angka 29,5%, depo bisa salah sasaran.
-- NOW WHAT: Untuk pinjaman, buat buku saldo pinjaman galon per pelanggan dengan tenggat kembali, dan pinjaman baru hanya diberikan jika pinjaman lama sudah kembali. Untuk kekurangan saat tukar, hitung galon kosong di kasir (lihat Insight 5).
-- Angka pendukung: 159 transaksi pinjam dari 67 kode pelanggan; pada transaksi pinjam, galon belum kembali selalu sama dengan galon pinjaman (galon_kembali = 0).
+- NOW WHAT: Untuk pinjaman, buat buku saldo pinjaman galon per pelanggan dengan tenggat kembali, dan pinjamkan galon lagi hanya jika pinjaman lama sudah kembali. Untuk kekurangan saat tukar, hitung galon kosong di kasir seperti pada Insight 5.
+- Angka pendukung: 159 transaksi pinjam dari 67 kode pelanggan. Pada transaksi pinjam, galon belum kembali selalu sama dengan galon pinjaman karena galon_kembali bernilai 0.
 
 ### Insight 2. Galon makin laku, omzet justru turun (TREN dan GAP)
-- WHAT: Dari Paruh 1 (20 Feb sampai 12 Mar) ke Paruh 2 (13 Mar sampai 3 Apr), galon terjual naik 10,6% (1.085 ke 1.200 galon), tetapi omzet turun 10,0% (Rp11,31 juta ke Rp10,18 juta). Penyebabnya, porsi galon VIT dan CLEO turun dari 28,8% ke 15,7% (minggu ke-1 27,6%, minggu ke-6 tinggal 7,4%).
-- WHY: Harga per galon VIT (Rp21.000) dan CLEO (Rp23.000) sekitar 3,7 kali AZ (Rp6.000). Kemungkinan pelanggan beralih ke AZ yang lebih murah; penurunan ini bertepatan dengan bulan Ramadan 2025 (1 sampai 30 Maret) saat pengeluaran rumah tangga bergeser. Kemungkinan lain: pasokan VIT/CLEO tersendat.
-- SO WHAT: Depo yang terlihat ramai belum tentu untung. VIT dan CLEO hanya 21,9% galon tetapi 50,2% omzet, jadi kehilangan sedikit pembeli VIT/CLEO berdampak besar ke pendapatan.
-- NOW WHAT: Pantau omzet AZ, VIT, dan CLEO tiap minggu (bukan hanya jumlah galon), pastikan stok VIT/CLEO aman, dan tanyakan langsung ke pelanggan VIT/CLEO yang berhenti membeli.
+- WHAT: Dari Paruh 1, yaitu 20 Feb sampai 12 Mar, ke Paruh 2, yaitu 13 Mar sampai 3 Apr, galon terjual naik 10,6% dari 1.085 menjadi 1.200 galon. Sebaliknya, omzet turun 10,0% dari Rp11,31 juta menjadi Rp10,18 juta. Penyebabnya, porsi galon VIT dan CLEO turun dari 28,8% ke 15,7%. Pada minggu ke-1 porsinya 27,6%, sedangkan pada minggu ke-6 tinggal 7,4%.
+- WHY: Harga per galon VIT Rp21.000 dan CLEO Rp23.000, sekitar 3,7 kali harga AZ yang Rp6.000. Kemungkinan pelanggan beralih ke AZ yang lebih murah. Penurunan ini bertepatan dengan bulan Ramadan 2025, 1 sampai 30 Maret, saat pengeluaran rumah tangga bergeser. Kemungkinan lain, pasokan VIT dan CLEO tersendat.
+- SO WHAT: Depo yang terlihat ramai belum tentu untung. VIT dan CLEO hanya 21,9% galon tetapi 50,2% omzet, jadi kehilangan sedikit pembeli VIT atau CLEO berdampak besar ke pendapatan.
+- NOW WHAT: Pantau omzet AZ, VIT, dan CLEO tiap minggu, bukan hanya jumlah galon. Pastikan stok VIT dan CLEO aman, dan tanyakan langsung ke pelanggan VIT atau CLEO yang berhenti membeli.
 - Angka pendukung: omzet VIT+CLEO Paruh 1 Rp6,74 juta, Paruh 2 Rp4,05 juta.
 
 ### Insight 3. Sabtu adalah hari paling bocor (ANOMALI dan POLA)
-- WHAT: Pada hari Sabtu, 47,1% galon belum kembali, hampir 2 kali hari lain (26,9%), selisih 20,2 poin persen. Pola ini konsisten: 6 dari 6 hari Sabtu berada di atas rata-rata hari lain (rentang 30,4% sampai 63,0%).
-- WHY: Sabtu menjadi hari pelanggan meminjam galon (25,6% transaksi Sabtu adalah pinjam galon, hari lain 14,4%; Sabtu menyumbang 22,8% seluruh galon pinjaman). Bahkan pada transaksi tukar biasa, Sabtu tetap lebih bocor (25,9% vs 14,5%), kemungkinan karena pelanggan akhir pekan tidak membawa galon kosong.
-- SO WHAT: Satu hari dalam seminggu menyumbang 20,8% seluruh galon belum kembali (140 galon).
-- NOW WHAT: Catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon. Setiap Sabtu catat nama dan jumlah galon yang belum kembali dari pelanggan terdaftar, lalu tagih pada hari Senin. Pembeli sekali (kode NN) tidak bisa dihubungi kembali, jadi galon hanya dibawa pulang jika ada galon kosong pengganti atau uang jaminan galon, yang dikembalikan saat galon kembali.
-- Angka pendukung: pembeli sekali hanya menyumbang 13 galon (9,3%) dari galon belum kembali hari Sabtu; tanpa mereka, Sabtu tetap 46,5% vs hari lain 26,8%.
+- WHAT: Pada hari Sabtu, 47,1% galon belum kembali, hampir 2 kali hari lain yang 26,9%, dengan selisih 20,2 poin persen. Pola ini konsisten karena 6 dari 6 hari Sabtu berada di atas rata-rata hari lain, dengan rentang 30,4% sampai 63,0%.
+- WHY: Sabtu menjadi hari pelanggan meminjam galon. Sebanyak 25,6% transaksi Sabtu adalah pinjam galon, sedangkan hari lain hanya 14,4%, dan Sabtu menyumbang 22,8% seluruh galon pinjaman. Bahkan pada transaksi tukar biasa, Sabtu tetap lebih bocor, 25,9% dibanding 14,5%, kemungkinan karena pelanggan akhir pekan tidak membawa galon kosong.
+- SO WHAT: Satu hari dalam seminggu menyumbang 20,8% seluruh galon belum kembali, yaitu 140 galon.
+- NOW WHAT: Catat Sabtu, tagih Senin, dan minta pembeli sekali membayar jaminan galon. Setiap Sabtu catat nama dan jumlah galon yang belum kembali dari pelanggan terdaftar, lalu tagih pada hari Senin. Pembeli sekali tidak bisa dihubungi kembali, jadi galon hanya dibawa pulang jika ada galon kosong pengganti atau uang jaminan galon yang dikembalikan saat galon kembali.
+- Angka pendukung: pembeli sekali hanya menyumbang 13 galon atau 9,3% dari galon belum kembali hari Sabtu. Tanpa mereka, Sabtu tetap 46,5% dibanding hari lain 26,8%.
 
 ### Insight 4. 10 pelanggan inti: sumber omzet sekaligus pemegang galon terbanyak (KONSENTRASI)
-- WHAT: Dari 90 pelanggan terdaftar, 10 pelanggan dengan pembelian terbanyak (11,1% pelanggan) membeli 43,6% galon (10 pelanggan dengan omzet terbesar menyumbang 43,9% omzet). Sementara itu, 10 pelanggan yang paling banyak menahan galon memegang 43,3% galon belum kembali (292 galon); 8 di antaranya adalah pelanggan yang sama. Pelanggan C032 sendiri menahan 61 galon (9,1%).
+- WHAT: Dari 90 pelanggan terdaftar, 10 pelanggan dengan pembelian terbanyak, atau 11,1% pelanggan, membeli 43,6% galon. Sementara itu, 10 pelanggan yang paling banyak menahan galon memegang 43,3% galon belum kembali, yaitu 292 galon, dan 8 di antaranya adalah pelanggan yang sama. Pelanggan C032 sendiri menahan 61 galon atau 9,1%.
 - WHY: Pelanggan inti memesan paling sering dan dalam jumlah banyak, sehingga selisih kecil per transaksi menumpuk menjadi saldo galon besar.
 - SO WHAT: Masalah galon tidak tersebar merata. Menangani 10 pelanggan sudah menyentuh hampir separuh galon yang belum kembali, tanpa perlu mengganggu pelanggan lain.
-- NOW WHAT: Rekonsiliasi saldo galon 10 pelanggan inti setiap minggu, dan jadikan pengembalian tepat waktu syarat program loyalitas (misal diskon isi ulang ke-10).
-- Angka pendukung: 10 pelanggan teratas berdasarkan galon belum kembali: C032 (61), C005 (37), C014 (35), C003 (32), C025 (30), C008 (27), C017 (24), C028 (16), C036 (15), C048 (15).
+- NOW WHAT: Rekonsiliasi saldo galon 10 pelanggan inti setiap minggu, dan jadikan pengembalian tepat waktu sebagai syarat program loyalitas, misalnya diskon isi ulang ke-10.
+- Angka pendukung: 10 pelanggan dengan omzet terbesar menyumbang 43,9% omzet. 10 pelanggan teratas berdasarkan galon belum kembali: C032 61 galon, C005 37 galon, C014 35 galon, C003 32 galon, C025 30 galon, C008 27 galon, C017 24 galon, C028 16 galon, C036 15 galon, C048 15 galon.
 
 ### Insight 5. Pengembalian galon bergantung pada siapa yang melayani (GAP SOP)
-- WHAT: Pada transaksi tukar galon biasa, galon belum kembali saat dilayani K02 sebesar 18,4%, lebih tinggi 4,5 poin persen dari K01 (13,9%) dan K03 (14,3%). Gap tetap ada walau hari Sabtu dikeluarkan (K02 17,3%, K01 12,3%, K03 13,5%).
-- WHY: Belum ada SOP pengecekan galon kosong yang seragam; pengecekan bergantung pada kebiasaan masing-masing karyawan.
-- SO WHAT: Jika K02 setara K01, sekitar 33 galon tambahan bisa kembali dalam periode ini. K03 yang bekerja sendiri (rata-rata 22,4 transaksi per hari, hampir sama dengan dua karyawan bergantian 23,5 per hari) tetap menjaga tingkat rendah, jadi masalahnya kebiasaan, bukan beban kerja.
+- WHAT: Pada transaksi tukar galon biasa, galon belum kembali saat dilayani K02 sebesar 18,4%, lebih tinggi 4,5 poin persen dari K01 yang 13,9% dan K03 yang 14,3%. Gap ini tetap ada walau hari Sabtu dikeluarkan, dengan K02 17,3%, K01 12,3%, dan K03 13,5%.
+- WHY: Belum ada SOP pengecekan galon kosong yang seragam, sehingga pengecekan bergantung pada kebiasaan masing-masing karyawan.
+- SO WHAT: Jika K02 setara K01, sekitar 33 galon tambahan bisa kembali dalam periode ini. K03 yang bekerja sendiri melayani rata-rata 22,4 transaksi per hari, hampir sama dengan dua karyawan bergantian yang 23,5 transaksi per hari, tetapi tetap menjaga tingkat rendah. Jadi masalahnya kebiasaan, bukan beban kerja.
 - NOW WHAT: Hitung stok galon kosong setiap ganti shift atau saat tutup depo, lalu cocokkan dengan catatan transaksi shift tersebut. Tinjau angka per karyawan tiap minggu sebagai bahan evaluasi, bukan hukuman.
 
 ## Ringkasan insight satu baris (untuk poster, PPT, dashboard)
