@@ -289,7 +289,7 @@ s.addText("Impact & Recommendation", { placeholder: "title" });
 const rek = [
   [`${i1.blm_pinjam} galon pinjaman + ${i1.blm_tukar} kurang saat tukar`, `${R(i1.pct_pinjam_lama)}% pinjaman dipegang pelanggan lama, tanpa catatan saldo`, "Buku saldo pinjaman; pinjam lagi hanya jika yang lama kembali"],
   [`Galon +${R(i2.chg_galon)}%, omzet ${R(i2.chg_omzet)}%`, `VIT+CLEO ${R(i2.pct_galon_premium)}% galon tetapi ${R(i2.pct_omzet_premium)}% omzet`, "Pantau omzet AZ, VIT, CLEO tiap minggu, jaga stok VIT/CLEO"],
-  [`Sabtu ${R(i3.pct_sabtu)}% vs ${R(i3.pct_hari_lain)}%`, `Sabtu menyumbang ${R(i3.pct_blm_dari_sabtu)}% galon belum kembali`, "Catat Sabtu, tagih Senin"],
+  [`Sabtu ${R(i3.pct_sabtu)}% vs ${R(i3.pct_hari_lain)}%`, `Sabtu menyumbang ${R(i3.pct_blm_dari_sabtu)}% galon belum kembali`, "Catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon"],
   [`10 pelanggan = ${R(i4.pct_blm_top10)}%`, `${i4.blm_top10} galon cukup ditangani lewat 10 pelanggan`, "Rekonsiliasi saldo galon mingguan + program loyalitas"],
   [`K02 ${R(i5.k02)}% vs K01 ${R(i5.k01)}%`, `Sekitar ${i5.potensi_galon} galon bisa kembali jika setara K01`, "Hitung galon kosong tiap ganti shift atau tutup depo"],
 ];

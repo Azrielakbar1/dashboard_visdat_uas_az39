@@ -63,7 +63,7 @@ Detail lengkap (WHAT, WHY, SO WHAT, NOW WHAT) ada di [`INSIGHT_REGISTER.md`](INS
 ## Recommendation
 
 1. Buku saldo pinjaman galon per pelanggan dengan tenggat kembali; pinjaman baru hanya jika pinjaman lama sudah kembali.
-2. Catat Sabtu, tagih Senin.
+2. Catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon (dikembalikan saat galon kembali).
 3. Rekonsiliasi saldo galon 10 pelanggan inti setiap minggu, dikaitkan dengan program loyalitas.
 4. Hitung stok galon kosong setiap ganti shift atau saat tutup depo.
 5. Pantau omzet AZ, VIT, dan CLEO setiap minggu, bukan hanya jumlah galon.

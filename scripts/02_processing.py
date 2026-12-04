@@ -188,6 +188,14 @@ def main() -> None:
         "sabtu_max": round(per_sabtu["pct_belum_kembali"].max(), 1),
     }
     m["i3"]["selisih_pp"] = round(m["i3"]["pct_sabtu"] - m["i3"]["pct_hari_lain"], 1)
+    # pembeli sekali (kode NN) di hari Sabtu: tidak bisa ditagih, jadi ditangani dengan jaminan galon
+    sab_nn = sab[sab["kode_pelanggan"].str.startswith("NN")]
+    sab_c = sab[~sab["kode_pelanggan"].str.startswith("NN")]
+    lain_c = lain[~lain["kode_pelanggan"].str.startswith("NN")]
+    m["i3"]["blm_sabtu_nn"] = int(sab_nn["galon_belum_kembali"].sum())
+    m["i3"]["pct_blm_sabtu_nn"] = round(pct(sab_nn["galon_belum_kembali"].sum(), sab["galon_belum_kembali"].sum()), 1)
+    m["i3"]["pct_sabtu_tanpa_nn"] = round(pct(sab_c["galon_belum_kembali"].sum(), sab_c["jumlah_galon_dipesan"].sum()), 1)
+    m["i3"]["pct_lain_tanpa_nn"] = round(pct(lain_c["galon_belum_kembali"].sum(), lain_c["jumlah_galon_dipesan"].sum()), 1)
 
     # ---------- 7. Insight 4: konsentrasi pelanggan ----------
     reg = df[~df["kode_pelanggan"].str.startswith("NN")]
@@ -310,7 +318,8 @@ Angka pendukung lain: total omzet {rp_jt(k['total_omzet'])}; {des(m['distribusi'
 - WHAT: Pada hari Sabtu, {des(i3['pct_sabtu'])}% galon belum kembali, hampir 2 kali hari lain ({des(i3['pct_hari_lain'])}%), selisih {des(i3['selisih_pp'])} poin persen. Pola ini konsisten: {i3['sabtu_di_atas']} dari {i3['jumlah_sabtu']} hari Sabtu berada di atas rata-rata hari lain (rentang {des(i3['sabtu_min'])}% sampai {des(i3['sabtu_max'])}%).
 - WHY: Sabtu menjadi hari pelanggan meminjam galon ({des(i3['pct_trx_pinjam_sabtu'])}% transaksi Sabtu adalah pinjam galon, hari lain {des(i3['pct_trx_pinjam_lain'])}%; Sabtu menyumbang {des(i3['pct_pinjam_sabtu'])}% seluruh galon pinjaman). Bahkan pada transaksi tukar biasa, Sabtu tetap lebih bocor ({des(i3['pct_tukar_sabtu'])}% vs {des(i3['pct_tukar_lain'])}%), kemungkinan karena pelanggan akhir pekan tidak membawa galon kosong.
 - SO WHAT: Satu hari dalam seminggu menyumbang {des(i3['pct_blm_dari_sabtu'])}% seluruh galon belum kembali ({i3['blm_sabtu']} galon).
-- NOW WHAT: Catat Sabtu, tagih Senin. Setiap Sabtu catat nama dan jumlah galon yang belum kembali, lalu tagih ke pelanggan tersebut pada hari Senin.
+- NOW WHAT: Catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon. Setiap Sabtu catat nama dan jumlah galon yang belum kembali dari pelanggan terdaftar, lalu tagih pada hari Senin. Pembeli sekali (kode NN) tidak bisa dihubungi kembali, jadi galon hanya dibawa pulang jika ada galon kosong pengganti atau uang jaminan galon, yang dikembalikan saat galon kembali.
+- Angka pendukung: pembeli sekali hanya menyumbang {i3['blm_sabtu_nn']} galon ({des(i3['pct_blm_sabtu_nn'])}%) dari galon belum kembali hari Sabtu; tanpa mereka, Sabtu tetap {des(i3['pct_sabtu_tanpa_nn'])}% vs hari lain {des(i3['pct_lain_tanpa_nn'])}%.
 
 ### Insight 4. 10 pelanggan inti: sumber omzet sekaligus pemegang galon terbanyak (KONSENTRASI)
 - WHAT: Dari {i4['n_pelanggan']} pelanggan terdaftar, 10 pelanggan dengan pembelian terbanyak ({des(i4['pct_pelanggan_top10'])}% pelanggan) membeli {des(i4['pct_galon_top10'])}% galon (10 pelanggan dengan omzet terbesar menyumbang {des(i4['pct_omzet_top10'])}% omzet). Sementara itu, 10 pelanggan yang paling banyak menahan galon memegang {des(i4['pct_blm_top10'])}% galon belum kembali ({i4['blm_top10']} galon); {i4['irisan']} di antaranya adalah pelanggan yang sama. Pelanggan {i4['top1_kode']} sendiri menahan {i4['top1_blm']} galon ({des(i4['top1_pct'])}%).

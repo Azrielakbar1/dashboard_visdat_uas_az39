@@ -239,7 +239,7 @@ with c3, st.container(border=True):
         fig.update_layout(bargap=0.3)
         tampil(fig, 250, legend=False)
         st.caption(f"Garis titik: rata-rata semua hari ({R(k['pct_blm'])}%).")
-    aksi("catat Sabtu, tagih Senin.")
+    aksi("catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon.")
 
 with c4, st.container(border=True):
     kepala_insight(4, "Konsentrasi", f"{R(i4['pct_blm_top10'])}%",
@@ -335,7 +335,8 @@ rek = [
     (":material/menu_book:", "Buku saldo pinjaman",
      f"Catat pinjaman per pelanggan dan tenggatnya; pinjam lagi hanya jika yang lama kembali. Menyentuh {R(i1['pct_blm_dari_pinjam'])}% galon belum kembali."),
     (":material/event_available:", "Catat Sabtu, tagih Senin",
-     f"Fokus di hari paling bocor; Sabtu menyumbang {R(i3['pct_blm_dari_sabtu'])}% galon belum kembali."),
+     f"Fokus di hari paling bocor; Sabtu menyumbang {R(i3['pct_blm_dari_sabtu'])}% galon belum kembali. "
+     f"Pembeli sekali membayar jaminan galon, dikembalikan saat galon kembali."),
     (":material/handshake:", "Rekonsiliasi pelanggan inti",
      f"Cukup 10 pelanggan untuk menangani {R(i4['pct_blm_top10'])}% galon belum kembali."),
     (":material/inventory_2:", "Hitung galon kosong per shift",

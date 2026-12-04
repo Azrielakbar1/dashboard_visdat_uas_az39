@@ -301,7 +301,7 @@ footer b {{ color: white; font-size: 16px; }}
       <div class="body"><div>
         <p>Hampir 2 kali hari lain ({R(i3['pct_hari_lain'])}%), terjadi di {i3['sabtu_di_atas']} dari {i3['jumlah_sabtu']} Sabtu.
         Sabtu menyumbang {R(i3['pct_blm_dari_sabtu'])}% seluruh galon belum kembali.</p>
-        <div class="act">catat Sabtu, tagih Senin.</div>
+        <div class="act">catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon.</div>
       </div><div class="chart">{svg['p3_per_hari']}</div></div>
     </div>
 
@@ -333,7 +333,7 @@ footer b {{ color: white; font-size: 16px; }}
   <div class="impact">Lima langkah sederhana untuk memulangkan <b>{F(k['galon_belum_kembali'])}</b> galon depo.</div></div>
   <div class="rec-grid">
     <div class="rec-item"><h3><span class="ico">📒</span>Buku saldo pinjaman</h3><p>Catat pinjaman dan tenggat kembali; pinjam lagi hanya jika yang lama kembali.</p></div>
-    <div class="rec-item"><h3><span class="ico">📅</span>Catat Sabtu, tagih Senin</h3><p>Fokus pada hari dengan kebocoran {R(i3['pct_sabtu'])}%.</p></div>
+    <div class="rec-item"><h3><span class="ico">📅</span>Catat Sabtu, tagih Senin</h3><p>Fokus hari dengan kebocoran {R(i3['pct_sabtu'])}%; pembeli sekali bayar jaminan galon.</p></div>
     <div class="rec-item"><h3><span class="ico">🤝</span>Rekonsiliasi pelanggan inti</h3><p>10 pelanggan, {i4['blm_top10']} galon. Kaitkan dengan program loyalitas.</p></div>
     <div class="rec-item"><h3><span class="ico">✅</span>Hitung galon kosong per shift</h3><p>Sekitar {i5['potensi_galon']} galon lagi bisa kembali jika semua setara K01.</p></div>
     <div class="rec-item"><h3><span class="ico">📈</span>Pantau omzet AZ, VIT, CLEO</h3><p>VIT+CLEO hanya {R(i2['pct_galon_premium'])}% galon tetapi {R(i2['pct_omzet_premium'])}% omzet.</p></div>

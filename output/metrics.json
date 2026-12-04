@@ -65,7 +65,11 @@
     "pct_blm_dari_sabtu": 20.8,
     "sabtu_min": 30.4,
     "sabtu_max": 63.0,
-    "selisih_pp": 20.2
+    "selisih_pp": 20.2,
+    "blm_sabtu_nn": 13,
+    "pct_blm_sabtu_nn": 9.3,
+    "pct_sabtu_tanpa_nn": 46.5,
+    "pct_lain_tanpa_nn": 26.8
   },
   "i4": {
     "n_pelanggan": 90,

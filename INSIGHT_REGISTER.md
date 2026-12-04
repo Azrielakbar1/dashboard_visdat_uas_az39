@@ -59,7 +59,8 @@ Angka pendukung lain: total omzet Rp21,48 juta; 84,0% transaksi berisi 1 sampai 
 - WHAT: Pada hari Sabtu, 47,1% galon belum kembali, hampir 2 kali hari lain (26,9%), selisih 20,2 poin persen. Pola ini konsisten: 6 dari 6 hari Sabtu berada di atas rata-rata hari lain (rentang 30,4% sampai 63,0%).
 - WHY: Sabtu menjadi hari pelanggan meminjam galon (25,6% transaksi Sabtu adalah pinjam galon, hari lain 14,4%; Sabtu menyumbang 22,8% seluruh galon pinjaman). Bahkan pada transaksi tukar biasa, Sabtu tetap lebih bocor (25,9% vs 14,5%), kemungkinan karena pelanggan akhir pekan tidak membawa galon kosong.
 - SO WHAT: Satu hari dalam seminggu menyumbang 20,8% seluruh galon belum kembali (140 galon).
-- NOW WHAT: Catat Sabtu, tagih Senin. Setiap Sabtu catat nama dan jumlah galon yang belum kembali, lalu tagih ke pelanggan tersebut pada hari Senin.
+- NOW WHAT: Catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon. Setiap Sabtu catat nama dan jumlah galon yang belum kembali dari pelanggan terdaftar, lalu tagih pada hari Senin. Pembeli sekali (kode NN) tidak bisa dihubungi kembali, jadi galon hanya dibawa pulang jika ada galon kosong pengganti atau uang jaminan galon, yang dikembalikan saat galon kembali.
+- Angka pendukung: pembeli sekali hanya menyumbang 13 galon (9,3%) dari galon belum kembali hari Sabtu; tanpa mereka, Sabtu tetap 46,5% vs hari lain 26,8%.
 
 ### Insight 4. 10 pelanggan inti: sumber omzet sekaligus pemegang galon terbanyak (KONSENTRASI)
 - WHAT: Dari 90 pelanggan terdaftar, 10 pelanggan dengan pembelian terbanyak (11,1% pelanggan) membeli 43,6% galon (10 pelanggan dengan omzet terbesar menyumbang 43,9% omzet). Sementara itu, 10 pelanggan yang paling banyak menahan galon memegang 43,3% galon belum kembali (292 galon); 8 di antaranya adalah pelanggan yang sama. Pelanggan C032 sendiri menahan 61 galon (9,1%).
