@@ -23,7 +23,7 @@ Aturan pakai:
 | Transaksi pembeli sekali (kode NN) | 58 transaksi |
 | Catatan kolom | `kode_karyawan` adalah anonimisasi nama karyawan (di file mentah bernama `nama_karyawan`, di-rename saat cleaning) |
 
-Kolom turunan: `hari_ke`, `minggu_ke` (blok 7 hari dari 20 Feb; minggu ke-7 hanya 1 hari), `nama_hari`, `periode` (Paruh 1 = hari 1 sampai 21, Paruh 2 = hari 22 sampai 43), `status_pelanggan` (Baru = transaksi pertama pelanggan di data atau kode NN), `pinjam_galon`, `jenis_transaksi` (Pinjam galon depo / Tukar galon), `selisih_galon`, `galon_belum_kembali`, `galon_lebih_kembali`, `harga_per_galon`.
+Kolom turunan: `hari_ke`, `minggu_ke` (blok 7 hari dari 20 Feb, minggu ke-7 hanya 1 hari), `nama_hari`, `periode` (Paruh 1 = hari 1 sampai 21, Paruh 2 = hari 22 sampai 43), `status_pelanggan` (Baru = transaksi pertama pelanggan di data atau kode NN), `pinjam_galon`, `jenis_transaksi` (Pinjam galon depo / Tukar galon), `selisih_galon`, `galon_belum_kembali`, `galon_lebih_kembali`, `harga_per_galon`.
 
 ## KPI final (5 KPI, semuanya tampil sebagai KPI card)
 
@@ -36,8 +36,8 @@ Kolom turunan: `hari_ke`, `minggu_ke` (blok 7 hari dari 20 Feb; minggu ke-7 hany
 | 5 | Galon Dipinjamkan Depo | Sum `galon_dipakai` | **373 galon** |
 
 Aturan KPI 4: kelebihan galon kembali dihitung 0 dan tidak dikurangkan dari kekurangan transaksi lain.
-Angka pendukung KPI 4: 360 transaksi kurang kembali; 84 transaksi kelebihan kembali (126 galon, tidak dinetting).
-Angka pendukung lain: total omzet Rp21,48 juta; 84,0% transaksi berisi 1 sampai 3 galon.
+Angka pendukung KPI 4: 360 transaksi kurang kembali, 84 transaksi kelebihan kembali (126 galon, tidak dinetting).
+Angka pendukung lain: total omzet Rp21,48 juta, 84,0% transaksi berisi 1 sampai 3 galon.
 
 ## Insight utama (5 insight)
 

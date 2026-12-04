@@ -262,9 +262,9 @@ footer b {{ color: white; font-size: 16px; }}
     <h2>Dari 100 galon yang keluar, {unit['pinjam'] + unit['tukar']} tidak kembali</h2>
     <div class="units">{ikon}</div>
     <div class="leg">
-      <span style="--c:{W['bocor']}">Belum kembali, galon pinjaman ({unit['pinjam']})</span>
-      <span style="--c:{TUKAR_MUDA}">Belum kembali, kurang saat tukar ({unit['tukar']})</span>
-      <span style="--c:{KEMBALI_MUDA}">Kembali ({unit['kembali']})</span>
+      <span style="--c:{W['bocor']}">Belum kembali, galon pinjaman: {unit['pinjam']}</span>
+      <span style="--c:{TUKAR_MUDA}">Belum kembali, kurang saat tukar: {unit['tukar']}</span>
+      <span style="--c:{KEMBALI_MUDA}">Kembali: {unit['kembali']}</span>
       <span class="note">Satu ikon mewakili sekitar {per_ikon} galon.</span>
     </div>
   </div>
@@ -272,11 +272,11 @@ footer b {{ color: white; font-size: 16px; }}
     <div class="lbl-sec">Insight 1, kontribusi</div>
     <h3>Dua masalah, bukan satu</h3>
     <div class="part"><div class="big" style="color:{W['bocor']}">{i1['blm_pinjam']}</div>
-      <div class="t"><b>galon pinjaman ({R(i1['pct_blm_dari_pinjam'])}%).</b> {R(i1['pct_pinjam_lama'])}% dipinjam pelanggan lama;
+      <div class="t"><b>galon pinjaman, {R(i1['pct_blm_dari_pinjam'])}%.</b> {R(i1['pct_pinjam_lama'])}% dipinjam pelanggan lama,
       {i1['pelanggan_pinjam_berulang']} pelanggan meminjam berulang, {i1['top_peminjam']} sampai {i1['top_peminjam_kali']} kali.</div></div>
     <div class="part"><div class="big" style="color:#D9824A">{i1['blm_tukar']}</div>
-      <div class="t"><b>galon kurang saat tukar ({R(i1['pct_blm_dari_tukar'])}%).</b> Galon kosong tidak selalu dihitung di kasir.</div></div>
-    <div class="side-act">buku saldo pinjaman; pinjam lagi hanya jika yang lama kembali.</div>
+      <div class="t"><b>galon kurang saat tukar, {R(i1['pct_blm_dari_tukar'])}%.</b> Galon kosong tidak selalu dihitung di kasir.</div></div>
+    <div class="side-act">buku saldo pinjaman, pinjam lagi hanya jika yang lama kembali.</div>
   </div>
 </section>
 
@@ -290,7 +290,7 @@ footer b {{ color: white; font-size: 16px; }}
         <div class="num">+{R(i2['chg_galon'])}% <small>galon</small> &nbsp;{R(i2['chg_omzet'])}% <small>omzet</small></div></div>
       <div class="body"><div>
         <p>Paruh kedua lebih ramai, tetapi pendapatan turun. Porsi VIT dan CLEO
-        (harga ±{R(i2['rasio_harga'])}x AZ) turun dari {R(i2['premium_p1'])}% ke {R(i2['premium_p2'])}%, bertepatan dengan Ramadan.</p>
+        yang harganya ±{R(i2['rasio_harga'])}x AZ turun dari {R(i2['premium_p1'])}% ke {R(i2['premium_p2'])}%, bertepatan dengan Ramadan.</p>
         <div class="act">pantau omzet AZ, VIT, CLEO tiap minggu.</div>
       </div><div class="chart">{svg['p2_galon_omzet']}</div></div>
     </div>
@@ -299,9 +299,9 @@ footer b {{ color: white; font-size: 16px; }}
       <div class="head"><div class="tag">Insight 3, anomali</div>
         <div class="num">{R(i3['pct_sabtu'])}% <small>bocor tiap Sabtu</small></div></div>
       <div class="body"><div>
-        <p>Hampir 2 kali hari lain ({R(i3['pct_hari_lain'])}%), terjadi di {i3['sabtu_di_atas']} dari {i3['jumlah_sabtu']} Sabtu.
+        <p>Hampir 2 kali hari lain yang {R(i3['pct_hari_lain'])}%, terjadi di {i3['sabtu_di_atas']} dari {i3['jumlah_sabtu']} Sabtu.
         Sabtu menyumbang {R(i3['pct_blm_dari_sabtu'])}% seluruh galon belum kembali.</p>
-        <div class="act">catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon.</div>
+        <div class="act">catat Sabtu, tagih Senin, pembeli sekali bayar jaminan galon.</div>
       </div><div class="chart">{svg['p3_per_hari']}</div></div>
     </div>
 
@@ -310,7 +310,7 @@ footer b {{ color: white; font-size: 16px; }}
         <div class="num">{R(i4['pct_blm_top10'])}% <small>ditahan 10 pelanggan</small></div></div>
       <div class="body"><div>
         <p>{R(i4['pct_pelanggan_top10'])}% pelanggan memegang hampir separuh galon yang belum kembali.
-        {i4['top1_kode']} sendiri menahan {i4['top1_blm']} galon. Mereka juga pembeli terbesar ({R(i4['pct_galon_top10'])}% galon).</p>
+        {i4['top1_kode']} sendiri menahan {i4['top1_blm']} galon. Mereka juga pembeli terbesar dengan {R(i4['pct_galon_top10'])}% galon.</p>
         <div class="act">rekonsiliasi saldo galon pelanggan inti tiap minggu.</div>
       </div><div class="chart">{svg['p4_top10']}</div></div>
     </div>
@@ -320,7 +320,7 @@ footer b {{ color: white; font-size: 16px; }}
         <div class="num">{R(i5['gap_pp'])} poin <small>gap antar karyawan</small></div></div>
       <div class="body"><div>
         <p>Pada transaksi tukar biasa, K02 {R(i5['k02'])}% sedangkan K01 {R(i5['k01'])}%. K03 yang bekerja sendiri tetap
-        rendah ({R(i5['k03'])}%), jadi ini soal kebiasaan, bukan beban kerja.</p>
+        rendah di {R(i5['k03'])}%, jadi ini soal kebiasaan, bukan beban kerja.</p>
         <div class="act">hitung galon kosong tiap ganti shift atau tutup depo.</div>
       </div><div class="chart">{svg['p5_karyawan']}</div></div>
     </div>
@@ -332,8 +332,8 @@ footer b {{ color: white; font-size: 16px; }}
   <div class="rec-head"><h2>Impact &amp; Recommendation</h2>
   <div class="impact">Lima langkah sederhana untuk memulangkan <b>{F(k['galon_belum_kembali'])}</b> galon depo.</div></div>
   <div class="rec-grid">
-    <div class="rec-item"><h3><span class="ico">📒</span>Buku saldo pinjaman</h3><p>Catat pinjaman dan tenggat kembali; pinjam lagi hanya jika yang lama kembali.</p></div>
-    <div class="rec-item"><h3><span class="ico">📅</span>Catat Sabtu, tagih Senin</h3><p>Fokus hari dengan kebocoran {R(i3['pct_sabtu'])}%; pembeli sekali bayar jaminan galon.</p></div>
+    <div class="rec-item"><h3><span class="ico">📒</span>Buku saldo pinjaman</h3><p>Catat pinjaman dan tenggat kembali, pinjam lagi hanya jika yang lama kembali.</p></div>
+    <div class="rec-item"><h3><span class="ico">📅</span>Catat Sabtu, tagih Senin</h3><p>Fokus hari dengan kebocoran {R(i3['pct_sabtu'])}%, pembeli sekali bayar jaminan galon.</p></div>
     <div class="rec-item"><h3><span class="ico">🤝</span>Rekonsiliasi pelanggan inti</h3><p>10 pelanggan, {i4['blm_top10']} galon. Kaitkan dengan program loyalitas.</p></div>
     <div class="rec-item"><h3><span class="ico">✅</span>Hitung galon kosong per shift</h3><p>Sekitar {i5['potensi_galon']} galon lagi bisa kembali jika semua setara K01.</p></div>
     <div class="rec-item"><h3><span class="ico">📈</span>Pantau omzet AZ, VIT, CLEO</h3><p>VIT+CLEO hanya {R(i2['pct_galon_premium'])}% galon tetapi {R(i2['pct_omzet_premium'])}% omzet.</p></div>

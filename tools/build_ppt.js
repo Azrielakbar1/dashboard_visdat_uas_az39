@@ -124,7 +124,7 @@ s = pres.addSlide({ masterName: "ISI", sectionTitle: "Data" });
 s.addText("Dataset", { placeholder: "title" });
 const fakta = [["Sumber", "Buku transaksi manual depo, dicatat pegawai dan pemilik"], ["Jumlah", `${F(k.total_pesanan)} record, 9 variabel`],
   ["Periode", `20 Feb sampai 3 Apr 2025 (${k.jumlah_hari} hari)`], ["Pelanggan", `${k.pelanggan_terdaftar} pelanggan terdaftar + ${k.transaksi_nn} transaksi pembeli sekali (NN)`],
-  ["Kondisi data", "Tanpa sel kosong dan duplikat; identitas pelanggan dan karyawan sudah dianonimkan"]];
+  ["Kondisi data", "Tanpa sel kosong dan duplikat, identitas pelanggan dan karyawan sudah dianonimkan"]];
 fakta.forEach(([a, b], i) => {
   const y = 1.5 + i * 1.04;
   teks(s, a, { x: 0.6, y, w: 4.3, h: 0.35, fontSize: 13, color: HX.teks2, bold: true });
@@ -149,7 +149,7 @@ s = pres.addSlide({ masterName: "ISI", sectionTitle: "Data" });
 s.addText("Data Processing & KPI", { placeholder: "title" });
 const tahap = [
   ["Raw", "dataset_raw.csv\n1.000 baris, 9 kolom"],
-  ["Cleaning", "Cek kosong, duplikat, 12 aturan data; rename kode_karyawan; id 4 digit; datetime"],
+  ["Cleaning", "Cek kosong, duplikat, 12 aturan data, rename kode_karyawan, id 4 digit, datetime"],
   ["Processing", "11 kolom turunan: minggu, hari, paruh, status pelanggan, pinjam galon, selisih galon"],
   ["KPI", "5 KPI + angka insight otomatis ke INSIGHT_REGISTER.md"],
   ["Visualization", "Dashboard Streamlit + Plotly, grafik laporan, PPT, poster"],
@@ -226,7 +226,7 @@ komp.forEach(([a, b], i) => {
   teks(s, a, { x: 9.55, y, w: 3.2, h: 0.4, fontSize: 16, bold: true, color: HX.navy });
   teks(s, b, { x: 9.55, y: y + 0.37, w: 3.2, h: 0.4, fontSize: 13, color: HX.teks2 });
 });
-s.addNotes("DEMO LANGSUNG di slide ini. Urutan demo: 1) tunjukkan KPI dan 5 insight card; 2) filter jenis transaksi = Tukar galon, lihat persentase belum kembali turun ke sekitar 15,7%; 3) pilih karyawan K02 saja lalu K01 saja; 4) toggle komposisi ke Omzet; 5) arahkan kursor ke Sabtu di chart per hari.");
+s.addNotes("DEMO LANGSUNG di slide ini. Urutan demo: 1. tunjukkan KPI dan 5 insight card, 2. filter jenis transaksi = Tukar galon, lihat persentase belum kembali turun ke sekitar 15,7%, 3. pilih karyawan K02 saja lalu K01 saja, 4. toggle komposisi ke Omzet, 5. arahkan kursor ke Sabtu di chart per hari.");
 
 // ================= 8. Key Insights =================
 pres.addSection({ title: "Insight" });
@@ -238,7 +238,7 @@ teks(s, [
   { text: `${i1.blm_pinjam}`, options: { color: HX.oranye } }, { text: " + ", options: { color: HX.teks2 } },
   { text: `${i1.blm_tukar}`, options: { color: "D9824A" } },
 ], { x: 0.85, y: 1.9, w: 4.1, h: 0.95, fontSize: 54, bold: true, fontFace: "Arial", valign: "middle" });
-teks(s, `galon: ${R(k.pct_belum_kembali)}% galon belum kembali berasal dari dua masalah, yaitu galon pinjaman (${R(i1.pct_pinjam_lama)}% dipinjam pelanggan lama, ${i1.top_peminjam} sampai ${i1.top_peminjam_kali} kali) dan galon kurang saat tukar.`,
+teks(s, `galon: ${R(k.pct_belum_kembali)}% galon belum kembali berasal dari dua masalah, yaitu galon pinjaman dan galon kurang saat tukar. ${R(i1.pct_pinjam_lama)}% galon pinjaman dipinjam pelanggan lama, ${i1.top_peminjam} sampai ${i1.top_peminjam_kali} kali.`,
   { x: 0.85, y: 2.9, w: 4.1, h: 1.1, fontSize: 14 });
 const nb = i1.blm_pinjam - i1.pinjam_lama;
 s.addChart(pres.charts.BAR, [
@@ -260,16 +260,16 @@ const mini = (sl, x, y, w, h, labels, sorot, nilai, opt = {}) => {
 };
 const hariS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 const kecil = [
-  ["Insight 2  |  Tren", `+${R(i2.chg_galon)}% vs ${R(i2.chg_omzet)}%`, `Galon naik, omzet turun. Porsi VIT+CLEO turun ${R(i2.premium_p1)}% ke ${R(i2.premium_p2)}% (harga ±${R(i2.rasio_harga)}x AZ).`,
+  ["Insight 2  |  Tren", `+${R(i2.chg_galon)}% vs ${R(i2.chg_omzet)}%`, `Galon naik, omzet turun. Porsi VIT+CLEO turun ${R(i2.premium_p1)}% ke ${R(i2.premium_p2)}%, padahal harganya ±${R(i2.rasio_harga)}x AZ.`,
     (sl, x, y) => sl.addChart(pres.charts.BAR, [
       { name: "Paruh 1", labels: ["Galon", "Omzet"], values: [100, 100] },
       { name: "Paruh 2", labels: ["Galon", "Omzet"], values: [100 + i2.chg_galon, 100 + i2.chg_omzet] },
     ], { x, y, w: 3.1, h: 1.05, barDir: "col", barGrouping: "clustered", chartColors: [HX.abu, HX.az], valAxisHidden: true,
       valAxisMinVal: 70, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: true, legendPos: "r", legendFontSize: 9,
       legendFontFace: "+mn-lt", catAxisLabelColor: HX.teks2, catAxisLabelFontSize: 9, catAxisLabelFontFace: "+mn-lt", barGapWidthPct: 50 })],
-  ["Insight 3  |  Anomali", `Sabtu ${R(i3.pct_sabtu)}%`, `galon belum kembali, hampir 2x hari lain (${R(i3.pct_hari_lain)}%), di ${i3.sabtu_di_atas} dari ${i3.jumlah_sabtu} Sabtu.`,
+  ["Insight 3  |  Anomali", `Sabtu ${R(i3.pct_sabtu)}%`, `galon belum kembali, hampir 2x hari lain yang ${R(i3.pct_hari_lain)}%, di ${i3.sabtu_di_atas} dari ${i3.jumlah_sabtu} Sabtu.`,
     (sl, x, y) => mini(sl, x, y, 3.1, 1.05, hariS, "Sab", Object.values(M.chart.per_hari))],
-  ["Insight 4  |  Konsentrasi", `${R(i4.pct_blm_top10)}%`, `galon belum kembali ditahan 10 pelanggan (${R(i4.pct_pelanggan_top10)}% pelanggan). ${i4.top1_kode}: ${i4.top1_blm} galon.`,
+  ["Insight 4  |  Konsentrasi", `${R(i4.pct_blm_top10)}%`, `galon belum kembali ditahan 10 pelanggan, atau ${R(i4.pct_pelanggan_top10)}% pelanggan. ${i4.top1_kode} menahan ${i4.top1_blm} galon.`,
     (sl, x, y) => mini(sl, x, y, 3.1, 1.05, i4.top10_blm_kode, i4.top1_kode, i4.top10_blm_nilai, { lain: HX.navy, extra: { catAxisLabelFontSize: 7 } })],
   ["Insight 5  |  Gap SOP", `K02 ${R(i5.k02)}%`, `vs K01 ${R(i5.k01)}% galon belum kembali saat tukar. K03 sendiri tetap ${R(i5.k03)}%.`,
     (sl, x, y) => mini(sl, x, y, 3.1, 1.05, ["K01", "K02", "K03"], "K02", [i5.k01, i5.k02, i5.k03])],
@@ -282,15 +282,15 @@ kecil.forEach(([tag, big, isi, grafik], i) => {
   grafik(s, x + 0.15, y + 0.85);
   teks(s, isi, { x: x + 0.2, y: y + 1.92, w: 3.05, h: 0.55, fontSize: 11 });
 });
-s.addNotes("Bacakan dengan pola WHAT, WHY singkat. Insight 1 jadi pembuka: angka 29,5% sebenarnya dua masalah berbeda, yaitu galon pinjaman (85% justru dipinjam pelanggan lama yang meminjam berulang) dan kekurangan galon kosong saat tukar. Karena masalahnya beda, solusinya juga beda. Insight 2: penurunan VIT/CLEO bertepatan dengan Ramadan, ini kemungkinan, bukan kepastian. Insight 5: dibingkai sebagai SOP, bukan menyalahkan karyawan.");
+s.addNotes("Bacakan dengan pola WHAT, WHY singkat. Insight 1 jadi pembuka: angka 29,5% sebenarnya dua masalah berbeda, yaitu galon pinjaman yang 85% justru dipinjam pelanggan lama yang meminjam berulang, dan kekurangan galon kosong saat tukar. Karena masalahnya beda, solusinya juga beda. Insight 2: penurunan VIT/CLEO bertepatan dengan Ramadan, ini kemungkinan, bukan kepastian. Insight 5: dibingkai sebagai SOP, bukan menyalahkan karyawan.");
 
 // ================= 9. Impact & Recommendation =================
 s = pres.addSlide({ masterName: "ISI", sectionTitle: "Insight" });
 s.addText("Impact & Recommendation", { placeholder: "title" });
 const rek = [
-  [`${i1.blm_pinjam} galon pinjaman + ${i1.blm_tukar} kurang saat tukar`, `${R(i1.pct_pinjam_lama)}% pinjaman dipegang pelanggan lama, tanpa catatan saldo`, "Buku saldo pinjaman; pinjam lagi hanya jika yang lama kembali"],
+  [`${i1.blm_pinjam} galon pinjaman + ${i1.blm_tukar} kurang saat tukar`, `${R(i1.pct_pinjam_lama)}% pinjaman dipegang pelanggan lama, tanpa catatan saldo`, "Buku saldo pinjaman, pinjam lagi hanya jika yang lama kembali"],
   [`Galon +${R(i2.chg_galon)}%, omzet ${R(i2.chg_omzet)}%`, `VIT+CLEO ${R(i2.pct_galon_premium)}% galon tetapi ${R(i2.pct_omzet_premium)}% omzet`, "Pantau omzet AZ, VIT, CLEO tiap minggu, jaga stok VIT/CLEO"],
-  [`Sabtu ${R(i3.pct_sabtu)}% vs ${R(i3.pct_hari_lain)}%`, `Sabtu menyumbang ${R(i3.pct_blm_dari_sabtu)}% galon belum kembali`, "Catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon"],
+  [`Sabtu ${R(i3.pct_sabtu)}% vs ${R(i3.pct_hari_lain)}%`, `Sabtu menyumbang ${R(i3.pct_blm_dari_sabtu)}% galon belum kembali`, "Catat Sabtu, tagih Senin, pembeli sekali bayar jaminan galon"],
   [`10 pelanggan = ${R(i4.pct_blm_top10)}%`, `${i4.blm_top10} galon cukup ditangani lewat 10 pelanggan`, "Rekonsiliasi saldo galon mingguan + program loyalitas"],
   [`K02 ${R(i5.k02)}% vs K01 ${R(i5.k01)}%`, `Sekitar ${i5.potensi_galon} galon bisa kembali jika setara K01`, "Hitung galon kosong tiap ganti shift atau tutup depo"],
 ];
@@ -315,10 +315,10 @@ s = pres.addSlide({ masterName: "GELAP", sectionTitle: "Penutup" });
 s.addImage({ path: path.join(ROOT, "poster/Poster_A3_GalonAZ39.png"), x: 0.6, y: 0.45, w: 4.67, h: 6.6, objectName: "poster" });
 teks(s, "Poster A3 & Kesimpulan", { x: 5.8, y: 0.5, w: 7, h: 0.7, fontSize: 30, bold: true, color: "FFFFFF", fontFace: "Arial" });
 const simpul = [
-  `Galon belum kembali berasal dari dua masalah: ${i1.blm_pinjam} galon pinjaman (${R(i1.pct_pinjam_lama)}% dipinjam pelanggan lama) dan ${i1.blm_tukar} galon kurang saat tukar.`,
+  `Galon belum kembali berasal dari dua masalah, yaitu ${i1.blm_pinjam} galon pinjaman dan ${i1.blm_tukar} galon kurang saat tukar. ${R(i1.pct_pinjam_lama)}% galon pinjaman dipinjam pelanggan lama.`,
   `Kebocoran tidak merata: Sabtu, 10 pelanggan inti, dan cara melayani di kasir adalah titik masuk paling efektif.`,
-  `Volume naik tidak selalu berarti omzet naik; komposisi jenis galon perlu dipantau (omzet ${R(i2.chg_omzet)}%).`,
-  "Pencatatan sederhana (buku saldo pinjaman + hitung galon kosong tiap ganti shift) sudah cukup untuk mulai menutup kebocoran.",
+  `Volume naik tidak selalu berarti omzet naik. Omzet turun ${R(Math.abs(i2.chg_omzet))}%, jadi komposisi jenis galon perlu dipantau.`,
+  "Pencatatan sederhana berupa buku saldo pinjaman dan hitung galon kosong tiap ganti shift sudah cukup untuk mulai menutup kebocoran.",
 ];
 teks(s, simpul.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < simpul.length - 1, paraSpaceAfter: 12 } })),
   { x: 5.8, y: 1.45, w: 6.9, h: 3.9, fontSize: 17, color: "FFFFFF" });

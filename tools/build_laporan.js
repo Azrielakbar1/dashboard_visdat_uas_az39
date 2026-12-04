@@ -149,7 +149,7 @@ isi.push(TABLE(T1H, T1, [800, 1100, 1000, 800, 1150, 850, 850, 900, 1000], { siz
 
 // 4. Jumlah dataset
 isi.push(h1("4. Jumlah Dataset"));
-isi.push(P(`Jumlah data/record: ${F(k.total_pesanan)} (laporan UTS memakai 482 record pertama; laporan UAS memakai seluruh ${F(k.total_pesanan)} record).`, { noIndent: true }));
+isi.push(P(`Jumlah data/record: ${F(k.total_pesanan)} (laporan UTS memakai 482 record pertama, sedangkan laporan UAS memakai seluruh ${F(k.total_pesanan)} record).`, { noIndent: true }));
 isi.push(P(`Periode data: 20 Februari 2025 sampai 3 April 2025 (${k.jumlah_hari} hari). Sampai 24 Maret 2025 (hari ke-33) dua karyawan (K01 dan K02) bekerja secara shift bergantian, lalu mulai 25 Maret 2025 satu karyawan (K03) bekerja sendiri.`, { noIndent: true }));
 isi.push(P(`Jumlah variabel: 9 Variabel. Data mencakup ${k.pelanggan_terdaftar} pelanggan terdaftar (kode C) dan ${k.transaksi_nn} transaksi pembeli sekali (kode NN, unik setiap kemunculan).`, { noIndent: true }));
 
@@ -197,7 +197,7 @@ isi.push(capTabel("Hasil pemeriksaan dan pembersihan data"));
 isi.push(TABLE(["Pemeriksaan / tindakan", "Hasil"], [
   ["Jumlah baris dan kolom", "1.000 baris, 9 kolom sesuai urutan"], ["Sel kosong dan baris duplikat", "0 sel kosong, 0 duplikat, id_pesanan unik"],
   ["Rentang tanggal", "20 Feb sampai 3 Apr 2025, 43 hari transaksi"], ["Jenis galon", "Hanya AZ, VIT, CLEO"],
-  ["Nilai negatif dan logika galon", "Tidak ada; galon_dipakai tidak melebihi galon dipesan"],
+  ["Nilai negatif dan logika galon", "Tidak ada, galon_dipakai tidak melebihi galon dipesan"],
   ["Batas pesanan VIT dan CLEO", "Maksimal 5 galon per pesanan"], ["Pesanan 10 galon", "Hanya 1 (pedagang C029, 31 Mar 2025)"],
   ["Jadwal karyawan", "K01 dan K02 sampai hari ke-33, K03 sendiri mulai hari ke-34"], ["Kode NN", "58 transaksi, setiap kode unik"],
   ["Rename kolom", "nama_karyawan menjadi kode_karyawan (anonimisasi)"], ["Format id_pesanan", "Teks 4 digit (0001 sampai 1000)"],
@@ -209,7 +209,7 @@ isi.push(capTabel("Kolom turunan hasil processing"));
 isi.push(TABLE(["Kolom", "Keterangan"], [
   ["hari_ke, minggu_ke", "Urutan hari (1 sampai 43) dan blok 7 hari mulai 20 Feb (minggu ke-7 hanya 1 hari)"],
   ["nama_hari", "Senin sampai Minggu"], ["periode", "Paruh 1 (20 Feb sampai 12 Mar) dan Paruh 2 (13 Mar sampai 3 Apr)"],
-  ["status_pelanggan", "Baru = transaksi pertama pelanggan di data atau kode NN; Lama = sudah pernah transaksi"],
+  ["status_pelanggan", "Baru = transaksi pertama pelanggan di data atau kode NN, Lama = sudah pernah transaksi"],
   ["pinjam_galon, jenis_transaksi", "Pinjam galon depo jika galon_dipakai lebih dari 0, selain itu Tukar galon"],
   ["selisih_galon", "galon_kembali dikurangi jumlah_galon_dipesan"],
   ["galon_belum_kembali", "max(jumlah_galon_dipesan minus galon_kembali, 0)"],
@@ -233,17 +233,17 @@ isi.push(P("Rencana visualisasi pada Bagian 7 direalisasikan dengan beberapa pen
 isi.push(capTabel("Realisasi visualisasi pada dashboard"));
 isi.push(TABLE(["Visualisasi", "Rencana UTS", "Alasan pemilihan"], [
   ["Stacked bar 100%: kontribusi pinjam galon", "Pie chart", "Membandingkan porsi transaksi dengan porsi galon belum kembali dalam satu skala"],
-  ["Line chart: tren harian galon terjual dan belum kembali", "Line chart", "Tren per hari; hari Sabtu ditandai, periode Ramadan dan pergantian karyawan diberi anotasi"],
-  ["Stacked bar 100%: komposisi jenis galon per minggu", "Stacked bar chart", "Pergeseran AZ, VIT, CLEO terlihat jelas; dapat diganti ke ukuran omzet"],
+  ["Line chart: tren harian galon terjual dan belum kembali", "Line chart", "Tren per hari, hari Sabtu ditandai, periode Ramadan dan pergantian karyawan diberi anotasi"],
+  ["Stacked bar 100%: komposisi jenis galon per minggu", "Stacked bar chart", "Pergeseran AZ, VIT, CLEO terlihat jelas dan dapat diganti ke ukuran omzet"],
   ["Bar chart: % galon belum kembali per hari", "Baru", "Membandingkan 7 hari, Sabtu disorot oranye"],
-  ["Treemap: peta pelanggan menurut frekuensi transaksi", "Treemap", "Visualisasi tidak biasa; memetakan pelanggan inti, tetap, jarang, dan pembeli sekali; warna menunjukkan galon belum kembali"],
+  ["Treemap: peta pelanggan menurut frekuensi transaksi", "Treemap", "Visualisasi tidak biasa untuk memetakan pelanggan inti, tetap, jarang, dan pembeli sekali, dengan warna yang menunjukkan galon belum kembali"],
   ["Bar horizontal: 10 pelanggan teratas", "Pelengkap treemap", "Mengurutkan pelanggan dengan tepat, label mudah dibaca"],
   ["Bar chart: % per karyawan (transaksi tukar)", "Baru", "Membandingkan karyawan secara adil tanpa transaksi pinjam"],
   ["Histogram: jumlah galon per transaksi", "Histogram", "Sebaran ukuran pesanan"],
 ], [3400, 1700, 3900]));
 isi.push(P(`Palet warna dikunci dan dipakai sama di dashboard, PPT, dan poster: biru navy (#0B3D6B) untuk judul, biru (#1F6AA5) untuk AZ, hijau toska (#1BA39C) untuk VIT, ungu (#7A5AC8) untuk CLEO, dan oranye (#E8742C) khusus untuk hal yang perlu perhatian, yaitu galon belum kembali. Palet kategori AZ, VIT, CLEO telah diuji dengan validator warna sehingga tetap dapat dibedakan oleh penderita buta warna.`, { before: 120 }));
 isi.push(h2("9.2 Dashboard Final"));
-isi.push(P("Dashboard dibangun dengan Streamlit dan Plotly (dashboard/app.py) dan dijalankan dengan perintah streamlit run dashboard/app.py. Susunan dashboard mengikuti hierarki visual dari atas ke bawah: judul dan periode, lima KPI card, lima insight card, grafik utama, lalu rekomendasi (Gambar 1). Pengguna dapat memfilter rentang tanggal, jenis galon, karyawan, jenis transaksi, dan status pelanggan; KPI, grafik, dan callout teks ikut berubah sesuai filter, sedangkan insight card menampilkan angka dari seluruh data agar sama dengan laporan, PPT, dan poster."));
+isi.push(P("Dashboard dibangun dengan Streamlit dan Plotly (dashboard/app.py) dan dijalankan dengan perintah streamlit run dashboard/app.py. Susunan dashboard mengikuti hierarki visual dari atas ke bawah: judul dan periode, lima KPI card, lima insight card, grafik utama, lalu rekomendasi (Gambar 1). Pengguna dapat memfilter rentang tanggal, jenis galon, karyawan, jenis transaksi, dan status pelanggan. KPI, grafik, dan callout teks ikut berubah sesuai filter, sedangkan insight card menampilkan angka dari seluruh data agar sama dengan laporan, PPT, dan poster."));
 isi.push(IMG(CH("wireframe_dashboard.png"), 520));
 isi.push(capGambar("Rancangan tata letak dashboard"));
 const ss = path.join(ROOT, "screenshots/dashboard_full.png");
@@ -268,14 +268,14 @@ const insight = [
     n: "Untuk pinjaman, membuat buku atau sheet saldo pinjaman galon per pelanggan dengan tenggat pengembalian, dan pinjaman baru hanya diberikan jika pinjaman lama sudah kembali. Untuk kekurangan saat tukar, menghitung galon kosong di kasir (lihat Insight 5)." },
   { t: "10.2 Insight 2: Galon makin laku, omzet justru turun", img: "c2a_galon_vs_omzet.png", img2: "c2b_komposisi_minggu.png", cap: "Perubahan galon terjual dan omzet dari Paruh 1 ke Paruh 2", cap2: "Komposisi jenis galon terjual per minggu",
     w: `Dari Paruh 1 (20 Februari sampai 12 Maret) ke Paruh 2 (13 Maret sampai 3 April), galon terjual naik ${R(i2.chg_galon)}% (${F(i2.galon_p1)} menjadi ${F(i2.galon_p2)} galon), tetapi omzet turun ${R(Math.abs(i2.chg_omzet))}% (Rp${R(i2.omzet_p1 / 1e6, 2)} juta menjadi Rp${R(i2.omzet_p2 / 1e6, 2)} juta). Porsi galon VIT dan CLEO turun dari ${R(i2.premium_p1)}% menjadi ${R(i2.premium_p2)}%; pada minggu ke-1 porsinya ${R(i2.premium_m1)}%, sedangkan pada minggu ke-6 tinggal ${R(i2.premium_m6)}%.`,
-    y: `Harga per galon VIT (Rp${F(i2.harga_vit)}) dan CLEO (Rp${F(i2.harga_cleo)}) sekitar ${R(i2.rasio_harga)} kali AZ (Rp${F(i2.harga_az)}). Kemungkinan pelanggan beralih ke AZ yang lebih murah; penurunan ini bertepatan dengan bulan Ramadan 2025 (1 sampai 30 Maret) saat pengeluaran rumah tangga bergeser. Kemungkinan lain adalah pasokan VIT dan CLEO yang tersendat. Dugaan ini perlu dikonfirmasi ke pemilik depo.`,
+    y: `Harga per galon VIT (Rp${F(i2.harga_vit)}) dan CLEO (Rp${F(i2.harga_cleo)}) sekitar ${R(i2.rasio_harga)} kali AZ (Rp${F(i2.harga_az)}). Kemungkinan pelanggan beralih ke AZ yang lebih murah. Penurunan ini bertepatan dengan bulan Ramadan 2025 (1 sampai 30 Maret) saat pengeluaran rumah tangga bergeser. Kemungkinan lain adalah pasokan VIT dan CLEO yang tersendat. Dugaan ini perlu dikonfirmasi ke pemilik depo.`,
     s: `Depo yang terlihat ramai belum tentu untung. VIT dan CLEO hanya ${R(i2.pct_galon_premium)}% dari galon terjual, tetapi menyumbang ${R(i2.pct_omzet_premium)}% omzet, sehingga kehilangan sedikit pembeli VIT atau CLEO berdampak besar pada pendapatan.`,
     n: "Memantau omzet AZ, VIT, dan CLEO setiap minggu (bukan hanya jumlah galon), memastikan stok VIT dan CLEO aman, dan menanyakan langsung kepada pelanggan VIT dan CLEO yang berhenti membeli." },
   { t: "10.3 Insight 3: Sabtu adalah hari dengan kebocoran galon tertinggi", img: "c3_belum_kembali_per_hari.png", img2: "c6_tren_harian.png", cap: "Persentase galon belum kembali per hari", cap2: "Tren harian galon terjual dan galon belum kembali",
     w: `Pada hari Sabtu, ${R(i3.pct_sabtu)}% galon belum kembali, hampir dua kali hari lain (${R(i3.pct_hari_lain)}%), dengan selisih ${R(i3.selisih_pp)} poin persen. Pola ini konsisten: ${i3.sabtu_di_atas} dari ${i3.jumlah_sabtu} hari Sabtu berada di atas rata-rata hari lain, dengan rentang ${R(i3.sabtu_min)}% sampai ${R(i3.sabtu_max)}%.`,
     y: `Sabtu menjadi hari pelanggan meminjam galon: ${R(i3.pct_trx_pinjam_sabtu)}% transaksi Sabtu adalah pinjam galon, dibandingkan ${R(i3.pct_trx_pinjam_lain)}% pada hari lain, dan Sabtu menyumbang ${R(i3.pct_pinjam_sabtu)}% seluruh galon pinjaman. Bahkan pada transaksi tukar biasa, Sabtu tetap lebih tinggi (${R(i3.pct_tukar_sabtu)}% dibanding ${R(i3.pct_tukar_lain)}%), kemungkinan karena pelanggan akhir pekan tidak membawa galon kosong.`,
     s: `Satu hari dalam seminggu menyumbang ${R(i3.pct_blm_dari_sabtu)}% seluruh galon belum kembali (${i3.blm_sabtu} galon).`,
-    n: `Catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon. Setiap hari Sabtu mencatat nama dan jumlah galon yang belum kembali dari pelanggan terdaftar, lalu menagihnya pada hari Senin. Pembeli sekali (kode NN) tidak dapat dihubungi kembali, sehingga galon hanya dibawa pulang jika ada galon kosong pengganti atau uang jaminan galon yang dikembalikan saat galon kembali. Pembeli sekali hanya menyumbang ${i3.blm_sabtu_nn} galon (${R(i3.pct_blm_sabtu_nn)}%) dari galon belum kembali hari Sabtu; tanpa mereka, Sabtu tetap ${R(i3.pct_sabtu_tanpa_nn)}% dibanding hari lain ${R(i3.pct_lain_tanpa_nn)}%.` },
+    n: `Catat Sabtu, tagih Senin, dan minta pembeli sekali membayar jaminan galon. Setiap hari Sabtu mencatat nama dan jumlah galon yang belum kembali dari pelanggan terdaftar, lalu menagihnya pada hari Senin. Pembeli sekali (kode NN) tidak dapat dihubungi kembali, sehingga galon hanya dibawa pulang jika ada galon kosong pengganti atau uang jaminan galon yang dikembalikan saat galon kembali. Pembeli sekali hanya menyumbang ${i3.blm_sabtu_nn} galon (${R(i3.pct_blm_sabtu_nn)}%) dari galon belum kembali hari Sabtu. Tanpa mereka, Sabtu tetap ${R(i3.pct_sabtu_tanpa_nn)}% dibanding hari lain ${R(i3.pct_lain_tanpa_nn)}%.` },
   { t: "10.4 Insight 4: Sepuluh pelanggan inti menahan hampir separuh galon", img: "c4_top10_pelanggan.png", cap: "Sepuluh pelanggan dengan galon belum kembali terbanyak", img2: "c8_treemap_pelanggan.png", cap2: "Peta pelanggan (treemap) menurut frekuensi transaksi dan galon belum kembali",
     w: `Dari ${i4.n_pelanggan} pelanggan terdaftar, 10 pelanggan dengan pembelian terbanyak (${R(i4.pct_pelanggan_top10)}% pelanggan) membeli ${R(i4.pct_galon_top10)}% galon. Sementara itu, 10 pelanggan yang paling banyak menahan galon memegang ${R(i4.pct_blm_top10)}% galon belum kembali (${i4.blm_top10} galon), dan ${i4.irisan} di antaranya adalah pelanggan yang sama. Pelanggan ${i4.top1_kode} sendiri menahan ${i4.top1_blm} galon (${R(i4.top1_pct)}%).`,
     y: "Pelanggan inti memesan paling sering dan dalam jumlah banyak, sehingga selisih kecil pada setiap transaksi menumpuk menjadi saldo galon yang besar.",
@@ -287,6 +287,18 @@ const insight = [
     s: `Jika K02 setara K01, sekitar ${i5.potensi_galon} galon tambahan dapat kembali dalam periode ini. K03 yang bekerja sendiri (rata-rata ${R(i5.trx_per_hari_k03)} transaksi per hari, hampir sama dengan dua karyawan bergantian ${R(i5.trx_per_hari_k01k02)} transaksi per hari) tetap menjaga tingkat rendah, sehingga masalahnya adalah kebiasaan, bukan beban kerja.`,
     n: "Menghitung stok galon kosong setiap ganti shift atau saat tutup depo, lalu mencocokkannya dengan catatan transaksi shift tersebut. Angka per karyawan ditinjau setiap minggu sebagai bahan evaluasi, bukan hukuman." },
 ];
+// Teks WHAT, WHY, SO WHAT, NOW WHAT diambil dari INSIGHT_REGISTER.md (dibuat 02_processing.py), sama dengan dashboard.
+const REG = (() => {
+  const t = fs.readFileSync(path.join(ROOT, "INSIGHT_REGISTER.md"), "utf8");
+  const out = {};
+  t.split(/^### Insight /m).slice(1).forEach((b) => {
+    const no = parseInt(b, 10);
+    const ambil = (k) => { const m = b.match(new RegExp("^- " + k + ": (.+)$", "m")); return m ? m[1].trim() : ""; };
+    out[no] = { w: ambil("WHAT"), y: ambil("WHY"), s: ambil("SO WHAT"), n: ambil("NOW WHAT") };
+  });
+  return out;
+})();
+insight.forEach((x, i) => Object.assign(x, REG[i + 1]));
 insight.forEach((x) => {
   isi.push(h2(x.t));
   isi.push(P(`**WHAT.** ${x.w}`, { noIndent: true, after: 60 }));
@@ -304,11 +316,11 @@ isi.push(h1("11. Impact dan Rekomendasi"));
 isi.push(P("Tabel berikut merangkum alur Insight, Impact, dan Recommendation. Seluruh rekomendasi bersifat sederhana dan dapat langsung dijalankan tanpa aplikasi baru."));
 isi.push(capTabel("Insight, impact, dan rekomendasi"));
 isi.push(TABLE(["Insight", "Impact", "Recommendation"], [
-  [`${i1.blm_pinjam} galon pinjaman dan ${i1.blm_tukar} galon kurang saat tukar`, `${R(i1.pct_pinjam_lama)}% galon pinjaman dipegang pelanggan lama tanpa catatan saldo`, "Buku saldo pinjaman; pinjam lagi hanya jika pinjaman lama kembali"],
+  [`${i1.blm_pinjam} galon pinjaman dan ${i1.blm_tukar} galon kurang saat tukar`, `${R(i1.pct_pinjam_lama)}% galon pinjaman dipegang pelanggan lama tanpa catatan saldo`, "Buku saldo pinjaman, pinjam lagi hanya jika pinjaman lama kembali"],
   [`Galon naik ${R(i2.chg_galon)}%, omzet turun ${R(Math.abs(i2.chg_omzet))}%`, `VIT dan CLEO ${R(i2.pct_galon_premium)}% galon tetapi ${R(i2.pct_omzet_premium)}% omzet`, "Pantau omzet AZ, VIT, CLEO setiap minggu, jaga stok VIT dan CLEO"],
-  [`Sabtu ${R(i3.pct_sabtu)}% vs hari lain ${R(i3.pct_hari_lain)}%`, `Sabtu menyumbang ${R(i3.pct_blm_dari_sabtu)}% galon belum kembali`, "Catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon"],
+  [`Sabtu ${R(i3.pct_sabtu)}% vs hari lain ${R(i3.pct_hari_lain)}%`, `Sabtu menyumbang ${R(i3.pct_blm_dari_sabtu)}% galon belum kembali`, "Catat Sabtu, tagih Senin, pembeli sekali bayar jaminan galon"],
   [`10 pelanggan menahan ${R(i4.pct_blm_top10)}% galon belum kembali`, `${i4.blm_top10} galon cukup ditangani lewat 10 pelanggan`, "Rekonsiliasi saldo mingguan dan program loyalitas"],
-  [`K02 ${R(i5.k02)}% vs K01 ${R(i5.k01)}% (tukar biasa)`, `Sekitar ${i5.potensi_galon} galon dapat kembali jika setara K01`, "Hitung galon kosong tiap ganti shift atau tutup depo"],
+  [`K02 ${R(i5.k02)}% vs K01 ${R(i5.k01)}% pada tukar biasa`, `Sekitar ${i5.potensi_galon} galon dapat kembali jika setara K01`, "Hitung galon kosong tiap ganti shift atau tutup depo"],
 ], [3200, 2800, 3000]));
 
 // 12. Poster
@@ -319,9 +331,9 @@ isi.push(IMG(path.join(ROOT, "poster/Poster_A3_GalonAZ39.png"), 430)); isi.push(
 // 13. Kesimpulan
 isi.push(h1("13. Kesimpulan"));
 NUMLIST([
-  `Dari ${F(k.total_galon)} galon yang terjual selama ${k.jumlah_hari} hari, ${F(k.galon_belum_kembali)} galon (${R(k.pct_belum_kembali)}%) belum kembali ke depo. Angka ini berasal dari dua masalah: ${i1.blm_pinjam} galon pinjaman (${R(i1.pct_pinjam_lama)}% dipinjam pelanggan lama) dan ${i1.blm_tukar} galon kurang saat tukar.`,
-  `Kebocoran tidak merata: hari Sabtu (${R(i3.pct_sabtu)}%), 10 pelanggan inti (${R(i4.pct_blm_top10)}%), dan perbedaan cara melayani antarkaryawan (gap ${R(i5.gap_pp)} poin) adalah titik masuk tindakan yang paling efektif.`,
-  `Kenaikan volume galon tidak selalu berarti kenaikan omzet; pergeseran dari VIT dan CLEO ke AZ membuat omzet turun ${R(Math.abs(i2.chg_omzet))}% walaupun galon terjual naik ${R(i2.chg_galon)}%.`,
+  `Dari ${F(k.total_galon)} galon yang terjual selama ${k.jumlah_hari} hari, ${F(k.galon_belum_kembali)} galon atau ${R(k.pct_belum_kembali)}% belum kembali ke depo. Angka ini berasal dari dua masalah, yaitu ${i1.blm_pinjam} galon pinjaman yang ${R(i1.pct_pinjam_lama)}% di antaranya dipinjam pelanggan lama, dan ${i1.blm_tukar} galon kurang saat tukar.`,
+  `Kebocoran tidak merata. Hari Sabtu dengan ${R(i3.pct_sabtu)}%, 10 pelanggan inti dengan ${R(i4.pct_blm_top10)}%, dan perbedaan cara melayani antarkaryawan dengan gap ${R(i5.gap_pp)} poin adalah titik masuk tindakan yang paling efektif.`,
+  `Kenaikan volume galon tidak selalu berarti kenaikan omzet. Pergeseran dari VIT dan CLEO ke AZ membuat omzet turun ${R(Math.abs(i2.chg_omzet))}% walaupun galon terjual naik ${R(i2.chg_galon)}%.`,
   "Pencatatan sederhana berupa buku saldo pinjaman, catat Sabtu tagih Senin, dan hitung galon kosong tiap ganti shift sudah cukup untuk mulai menutup kebocoran galon depo.",
 ]).forEach((p) => isi.push(p));
 isi.push(P("Keterbatasan analisis ini adalah periode data yang hanya 43 hari, sehingga pola musiman belum dapat dipastikan, dan bagian WHY pada setiap insight masih berupa dugaan yang perlu dikonfirmasi kepada pemilik dan karyawan depo.", { before: 120 }));

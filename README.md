@@ -55,15 +55,15 @@ Isi dashboard: 5 KPI card, 5 insight card, 7 grafik interaktif (Plotly), 5 filte
 1. **Kontribusi.** 29,5% galon belum kembali berasal dari dua masalah berbeda: 373 galon pinjaman (85,0% justru dipinjam pelanggan lama, C032 sampai 13 kali) dan 301 galon kurang saat tukar biasa.
 2. **Tren.** Dari paruh pertama ke paruh kedua periode, galon terjual naik 10,6%, tetapi omzet turun 10,0%, karena porsi VIT dan CLEO (harga sekitar 3,7 kali AZ) turun dari 28,8% ke 15,7%.
 3. **Anomali.** Hari Sabtu 47,1% galon belum kembali, hampir 2 kali hari lain (26,9%), dan terjadi di 6 dari 6 Sabtu.
-4. **Konsentrasi.** 10 pelanggan (11,1% pelanggan terdaftar) menahan 43,3% galon belum kembali; C032 sendiri 61 galon.
+4. **Konsentrasi.** 10 pelanggan (11,1% pelanggan terdaftar) menahan 43,3% galon belum kembali, C032 sendiri 61 galon.
 5. **Gap SOP.** Pada transaksi tukar biasa, galon belum kembali saat dilayani K02 18,4% vs K01 13,9% dan K03 14,3%.
 
 Detail lengkap (WHAT, WHY, SO WHAT, NOW WHAT) ada di [`INSIGHT_REGISTER.md`](INSIGHT_REGISTER.md).
 
 ## Recommendation
 
-1. Buku saldo pinjaman galon per pelanggan dengan tenggat kembali; pinjaman baru hanya jika pinjaman lama sudah kembali.
-2. Catat Sabtu, tagih Senin; pembeli sekali bayar jaminan galon (dikembalikan saat galon kembali).
+1. Buku saldo pinjaman galon per pelanggan dengan tenggat kembali, pinjaman baru hanya jika pinjaman lama sudah kembali.
+2. Catat Sabtu, tagih Senin, pembeli sekali bayar jaminan galon (dikembalikan saat galon kembali).
 3. Rekonsiliasi saldo galon 10 pelanggan inti setiap minggu, dikaitkan dengan program loyalitas.
 4. Hitung stok galon kosong setiap ganti shift atau saat tutup depo.
 5. Pantau omzet AZ, VIT, dan CLEO setiap minggu, bukan hanya jumlah galon.
